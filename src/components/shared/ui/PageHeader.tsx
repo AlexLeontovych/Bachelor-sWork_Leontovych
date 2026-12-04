@@ -2,6 +2,7 @@ import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ArrowLeft, Bell, BellRing, LogOut, Search } from 'lucide-react'
 import Logo from './Logo'
 import RoleBadge from './RoleBadge'
+import ThemeToggle from './ThemeToggle'
 
 interface HeaderIdentity {
   name?: string
@@ -238,6 +239,7 @@ const PageHeader = ({
           </div>
 
           <div className="ui-page-header__right">
+            <ThemeToggle />
             <div className="ui-page-header__notifications">
               <button
                 type="button"

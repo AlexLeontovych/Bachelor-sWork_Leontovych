@@ -223,8 +223,7 @@ const WorkspaceShell = ({ currentStep, isReturningToLogin, onReturnToLogin, chil
         <div className="workspace-shell-brand">
           <Logo size="sm" withText={false} />
           <div>
-            <div className="workspace-shell-brand-name">Web Creative Studio</div>
-            <div className="workspace-shell-brand-subname">Creative Control Room</div>
+            <div className="workspace-shell-brand-name">Creative Workflow Studio</div>
           </div>
         </div>
 
@@ -1092,17 +1091,19 @@ const WorkspaceOnboardingView = ({
                   {isStartingCheckout && isSelected ? 'Preparing checkout...' : `Activate ${amountDisplay} ${plan.currency}`}
                   {!isStartingCheckout && <ArrowRight size={15} />}
                 </button>
-                <button
-                  type="button"
-                  className="workspace-test-payment-button"
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    void handlePlanTestPayment(plan.type)
-                  }}
-                  disabled={isStartingCheckout || isStartingTestPayment}
-                >
-                  {isStartingTestPayment && isSelected ? 'Activating test...' : 'Test payment'}
-                </button>
+                {import.meta.env.DEV && (
+                  <button
+                    type="button"
+                    className="workspace-test-payment-button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      void handlePlanTestPayment(plan.type)
+                    }}
+                    disabled={isStartingCheckout || isStartingTestPayment}
+                  >
+                    {isStartingTestPayment && isSelected ? 'Activating test...' : 'Test payment'}
+                  </button>
+                )}
               </div>
             </article>
           )

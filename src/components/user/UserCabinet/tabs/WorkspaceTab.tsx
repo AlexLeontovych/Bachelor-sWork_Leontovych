@@ -3,6 +3,7 @@ import { AlertTriangle, Building2, Eye, Mail, Plus, Trash2, Users, X } from 'luc
 import RoleBadge from '../../../shared/ui/RoleBadge'
 import StatusChip from '../../../shared/ui/StatusChip'
 import WorkspaceSwitcher from '../../../shared/ui/WorkspaceSwitcher'
+import BillingPanel from '../../../billing/BillingPanel/BillingPanel'
 
 interface WorkspaceMember {
   id: string
@@ -239,6 +240,12 @@ const WorkspaceTab = ({
           />
         )}
       </section>
+
+      <BillingPanel
+        workspaceId={activeWorkspace.workspaceId}
+        workspaceType={activeWorkspace.workspaceType}
+        isOwner={activeWorkspace.workspaceRole === 'owner'}
+      />
 
       <div className="cabinet-tab-grid cabinet-tab-grid--workspace">
         <section className="glass-panel cabinet-members-panel">

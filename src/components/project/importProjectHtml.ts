@@ -1,4 +1,5 @@
 import { DEFAULT_CODE } from '../shared/utils/constants'
+import { CREATIVE_CSS_START, CREATIVE_CSS_END } from '../../lib/creativeExport/html'
 
 export type ImportedProjectElement = {
   id: string
@@ -15,6 +16,7 @@ export type ImportedProjectElement = {
   zIndex: number
   opacity: number
   rotation: number
+  visible?: boolean
   fontSize?: number
   fontFamily?: string
   color?: string
@@ -68,8 +70,24 @@ const extractStyleBlock = (htmlContent: string): string => {
 }
 
 const extractProjectCssCode = (styleCode: string): string => {
+  const startIndex = styleCode.indexOf(CREATIVE_CSS_START)
+  const endIndex = styleCode.lastIndexOf(CREATIVE_CSS_END)
+
+  if (startIndex !== -1 && endIndex > startIndex) {
+    return styleCode.slice(startIndex + CREATIVE_CSS_START.length, endIndex).trim()
+  }
+
+  // Файли старого формату: CSS проєкту йшов після правила .preview-text і починався
+  // з коментаря «Custom CSS». Коментар прибирається, інакше він накопичувався б
+  // при кожному циклі експорт → імпорт.
   const previewTextRuleMatch = styleCode.match(/\.preview-text\s*\{[\s\S]*?\}\s*([\s\S]*)$/i)
-  return previewTextRuleMatch?.[1]?.trim() || ''
+  let projectCss = previewTextRuleMatch?.[1]?.trim() || ''
+
+  while (/^\/\*\s*Custom CSS\s*\*\//i.test(projectCss)) {
+    projectCss = projectCss.replace(/^\/\*\s*Custom CSS\s*\*\//i, '').trim()
+  }
+
+  return projectCss
 }
 
 const extractAnimationCode = (htmlContent: string): string => {
@@ -89,7 +107,9 @@ const extractAnimationCode = (htmlContent: string): string => {
 
 const resolveSceneBackground = (styleCode: string): string => {
   const containerRule = styleCode.match(/\.preview-container\s*\{([\s\S]*?)\}/i)?.[1] || ''
-  return parseCssDeclaration(containerRule, 'background') || DEFAULT_SCENE_BACKGROUND
+  return parseCssDeclaration(containerRule, 'background-color') ||
+    parseCssDeclaration(containerRule, 'background') ||
+    DEFAULT_SCENE_BACKGROUND
 }
 
 const resolveSceneBorder = (styleCode: string): { sceneBorderStyle: string; sceneBorderColor: string } => {
@@ -105,7 +125,7 @@ const resolveSceneBorder = (styleCode: string): { sceneBorderStyle: string; scen
 
   const colorMatch = borderValue.match(/(#[0-9a-f]{3,8}|rgba?\([^)]+\)|hsla?\([^)]+\))/i)
   return {
-    sceneBorderStyle: borderValue.includes('solid') ? 'solid' : 'none',
+    sceneBorderStyle: ['solid', 'dashed', 'dotted'].find((style) => borderValue.toLowerCase().includes(style)) || 'none',
     sceneBorderColor: colorMatch?.[1] || DEFAULT_SCENE_BORDER_COLOR
   }
 }
@@ -125,6 +145,8 @@ const parseImportedElement = (element: Element, index: number): ImportedProjectE
   const y = parsePixelValue(htmlElement.style.top)
   const opacity = parseOpacityValue(htmlElement.style.opacity)
   const rotation = parseRotationValue(htmlElement.style.transform)
+  const visible = htmlElement.style.display !== 'none'
+  const layerName = htmlElement.getAttribute('data-layer-name')?.trim() || ''
 
   if (htmlElement.tagName.toLowerCase() === 'img') {
     const imageElement = htmlElement as HTMLImageElement
@@ -134,16 +156,19 @@ const parseImportedElement = (element: Element, index: number): ImportedProjectE
       id: elementId,
       elementId,
       type: 'image',
-      name: imageElement.getAttribute('alt') || `Imported image ${index + 1}`,
-      url: source,
-      base64: source.startsWith('data:') ? source : undefined,
+      name: layerName || imageElement.getAttribute('alt') || `Imported image ${index + 1}`,
+      // Зовнішні адреси не імпортуються: файл міг прийти ззовні, а редактор
+      // одразу завантажив би зображення з чужого сервера.
+      url: source.startsWith('data:image/') ? source : '',
+      base64: source.startsWith('data:image/') ? source : undefined,
       x,
       y,
       width: parseOptionalPixelValue(htmlElement.style.width),
       height: parseOptionalPixelValue(htmlElement.style.height),
       zIndex: Number.isFinite(zIndex) ? zIndex : index + 1,
       opacity,
-      rotation
+      rotation,
+      visible
     }
   }
 
@@ -151,13 +176,15 @@ const parseImportedElement = (element: Element, index: number): ImportedProjectE
     id: elementId,
     elementId,
     type: 'text',
-    name: `Text ${index + 1}`,
+    name: layerName || `Text ${index + 1}`,
     text: htmlElement.textContent || '',
     x,
     y,
+    width: parseOptionalPixelValue(htmlElement.style.width),
     zIndex: Number.isFinite(zIndex) ? zIndex : index + 1,
     opacity,
     rotation,
+    visible,
     fontSize: parsePixelValue(htmlElement.style.fontSize, 16),
     fontFamily: htmlElement.style.fontFamily || 'Arial',
     color: htmlElement.style.color || '#000000',

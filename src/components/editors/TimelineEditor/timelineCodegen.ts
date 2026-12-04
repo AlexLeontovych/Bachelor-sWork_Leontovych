@@ -257,3 +257,41 @@ export const parseTimelineStepsFromCode = (code: string, layers: TimelineLayerOp
     throw new Error(error instanceof Error ? error.message : 'Unable to parse visual timeline metadata.')
   }
 }
+
+/**
+ * Tells whether the project code contains anything the visual builder cannot
+ * represent. Applying the builder replaces the whole code, so in that case the
+ * hand-written part would be lost and the editor must warn first.
+ *
+ * @param code - Existing project animation code.
+ * @param layers - Current studio layers.
+ * @param replaceableCode - Code that may be replaced silently (the default placeholder).
+ * @returns `true` when applying the builder would discard hand-written code.
+ *
+ * @example
+ * const needsConfirmation = hasHandWrittenTimelineCode(code, layers, [DEFAULT_CODE])
+ */
+export const hasHandWrittenTimelineCode = (
+  code: string,
+  layers: TimelineLayerOption[],
+  replaceableCode: string[] = []
+): boolean => {
+  const compact = (value: string) => value.replace(VISUAL_TIMELINE_METADATA_PATTERN, '').replace(/\s+/g, '')
+  const currentCode = compact(code || '')
+
+  if (!currentCode || replaceableCode.some((candidate) => compact(candidate) === currentCode)) {
+    return false
+  }
+
+  try {
+    const steps = parseTimelineStepsFromCode(code, layers)
+
+    if (steps.length === 0) {
+      return true
+    }
+
+    return compact(generateTimelineCode(steps, layers)) !== currentCode
+  } catch {
+    return true
+  }
+}

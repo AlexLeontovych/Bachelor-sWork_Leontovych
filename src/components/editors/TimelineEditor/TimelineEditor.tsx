@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Clock3, Layers, Play, Plus, Sparkles, Trash2, X } from 'lucide-react'
 import { TIMELINE_PRESETS } from './timelinePresets'
+import { DEFAULT_CODE } from '../../shared/utils/constants'
 import {
   createDefaultTimelineStep,
   generateTimelineCode,
+  hasHandWrittenTimelineCode,
   parseTimelineStepsFromCode,
   validateTimelineSteps
 } from './timelineCodegen'
@@ -113,6 +115,13 @@ const TimelineEditor = ({
   const [selectedLayerId, setSelectedLayerId] = useState(layers[0]?.id || '')
   const [selectedStepId, setSelectedStepId] = useState(restoredSteps[0]?.id || '')
   const [editorError, setEditorError] = useState('')
+  // Apply замінює весь код проєкту. Якщо в ньому є написане вручну, спершу показується попередження.
+  const replacesHandWrittenCode = useMemo(
+    () => hasHandWrittenTimelineCode(code, layers, [DEFAULT_CODE]),
+    [code, layers]
+  )
+  const [isReplaceConfirmed, setIsReplaceConfirmed] = useState(false)
+  const needsReplaceConfirmation = replacesHandWrittenCode && !isReplaceConfirmed
 
   const selectedStep = steps.find((step) => step.id === selectedStepId) || steps[0] || null
   const selectedPreset = TIMELINE_PRESETS.find((preset) => preset.id === selectedStep?.presetId) || TIMELINE_PRESETS[0]
@@ -193,6 +202,11 @@ const TimelineEditor = ({
 
   const handleApply = () => {
     try {
+      if (needsReplaceConfirmation) {
+        setIsReplaceConfirmed(true)
+        return
+      }
+
       const nextCode = handleGenerateCode()
 
       if (nextCode === null) {
@@ -408,6 +422,14 @@ const TimelineEditor = ({
           </div>
         )}
 
+        {replacesHandWrittenCode && (
+          <div className="timeline-editor-warning" role="alert">
+            {isReplaceConfirmed
+              ? 'Press "Replace code" again to confirm. The current animation code will be overwritten.'
+              : 'This creative has hand-written animation code that the builder cannot show. Applying the timeline will replace it. Preview does not change the code.'}
+          </div>
+        )}
+
         <footer className="timeline-editor-footer">
           <button type="button" className="timeline-editor-secondary" onClick={onClose}>
             Close
@@ -417,7 +439,7 @@ const TimelineEditor = ({
             Preview
           </button>
           <button type="button" className="timeline-editor-primary" onClick={handleApply} disabled={steps.length === 0 || !validation.isValid}>
-            Apply timeline
+            {replacesHandWrittenCode ? 'Replace code' : 'Apply timeline'}
           </button>
         </footer>
       </div>

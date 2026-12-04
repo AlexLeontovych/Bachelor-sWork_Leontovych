@@ -4,7 +4,7 @@
   gap: 10px;
   margin: 0 16px 10px;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: 8px;
 }
 
 .project-workflow-topline {
@@ -31,8 +31,8 @@
   gap: 4px;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgba(144, 164, 208, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  background: var(--fill-1);
 }
 
 .project-workflow-stage-pill {
@@ -49,9 +49,9 @@
 }
 
 .project-workflow-stage-pill.active {
-  background: rgba(108, 158, 255, 0.16);
-  border: 1px solid rgba(108, 158, 255, 0.2);
-  color: #dce8ff;
+  background: var(--accent-soft-strong);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
 }
 
 .project-workflow-actions {
@@ -66,17 +66,15 @@
 
 .project-workflow-note {
   padding: 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(144, 164, 208, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--fill-1);
 }
 
 .project-workflow-note-label {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .project-workflow-note-text {
@@ -95,7 +93,7 @@
   gap: 7px;
   min-height: 32px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid transparent;
   font-size: 11px;
   font-weight: 700;
@@ -108,41 +106,41 @@
 }
 
 .project-workflow-button.primary {
-  background: linear-gradient(180deg, rgba(108, 158, 255, 0.92), rgba(92, 136, 245, 0.94));
-  border-color: rgba(108, 158, 255, 0.26);
+  background: var(--accent);
+  border-color: var(--accent-border);
   color: var(--text-on-accent);
-  box-shadow: 0 12px 22px rgba(92, 136, 245, 0.16);
+  box-shadow: none;
 }
 
 .project-workflow-button.success {
-  background: rgba(46, 204, 113, 0.12);
-  border-color: rgba(46, 204, 113, 0.2);
-  color: #d7fcdc;
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
 .project-workflow-button.warning {
-  background: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.22);
-  color: #fde9aa;
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
 }
 
 .project-workflow-button.secondary {
-  background: rgba(108, 158, 255, 0.1);
-  border-color: rgba(108, 158, 255, 0.18);
-  color: #dce8ff;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
 }
 
 .project-workflow-button.subtle,
 .project-workflow-button.ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(144, 164, 208, 0.12);
+  background: var(--fill-2);
+  border-color: var(--border-default);
   color: var(--text-secondary);
 }
 
 .project-workflow-dialog {
   width: min(100%, 560px);
   padding: 0;
-  border-radius: 18px;
+  border-radius: 10px;
 }
 
 .project-workflow-dialog-header {
@@ -158,28 +156,28 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  border: 1px solid rgba(144, 164, 208, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--fill-2);
   color: var(--text-primary);
 }
 
 .project-workflow-dialog-icon.primary {
-  color: #dce8ff;
-  background: rgba(108, 158, 255, 0.12);
-  border-color: rgba(108, 158, 255, 0.22);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
 .project-workflow-dialog-icon.warning {
-  color: #fde9aa;
-  background: rgba(251, 191, 36, 0.1);
-  border-color: rgba(251, 191, 36, 0.2);
+  color: var(--warning-text);
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
 }
 
 .project-workflow-dialog-icon.success {
-  color: #d7fcdc;
-  background: rgba(74, 222, 128, 0.1);
-  border-color: rgba(74, 222, 128, 0.2);
+  color: var(--success-text);
+  background: var(--success-soft);
+  border-color: var(--success-border);
 }
 
 .project-workflow-dialog-header-copy {
@@ -190,18 +188,16 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .project-workflow-dialog-header h3 {
   margin: 6px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 1.8vw, 1.9rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .project-workflow-dialog-description {
@@ -213,7 +209,7 @@
 
 .project-workflow-dialog-body {
   padding: 16px 20px 0;
-  border-top: 1px solid rgba(144, 164, 208, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .project-workflow-field {
@@ -229,27 +225,25 @@
 
 .project-workflow-field-label {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .project-workflow-select,
 .project-workflow-textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid rgba(144, 164, 208, 0.14);
-  border-radius: 14px;
-  background: rgba(12, 17, 29, 0.84);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface);
   color: var(--text-primary);
 }
 
 .project-workflow-select:focus,
 .project-workflow-textarea:focus {
   outline: none;
-  border-color: rgba(108, 158, 255, 0.42);
-  box-shadow: 0 0 0 4px rgba(108, 158, 255, 0.12);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .project-workflow-textarea {
@@ -261,10 +255,10 @@
 .project-workflow-validation {
   margin-top: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(248, 113, 113, 0.22);
-  background: rgba(248, 113, 113, 0.08);
-  color: #fecaca;
+  border-radius: 8px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
   font-size: 12px;
   line-height: 1.55;
 }
@@ -274,7 +268,7 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 20px 20px;
-  border-top: 1px solid rgba(144, 164, 208, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 @media (max-width: 1100px) {

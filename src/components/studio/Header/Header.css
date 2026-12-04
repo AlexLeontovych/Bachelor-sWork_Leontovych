@@ -4,7 +4,7 @@
   align-items: center;
   gap: 14px;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: 8px;
 }
 
 .studio-header-leading {
@@ -18,9 +18,9 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(144, 164, 208, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--fill-2);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -44,10 +44,10 @@
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.55vw, 1.55rem);
+  font-size: 18px;
   font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -57,22 +57,18 @@
   min-height: 22px;
   padding: 0 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(144, 164, 208, 0.1);
+  background: var(--fill-2);
+  border: 1px solid var(--border-default);
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .studio-header-subtitle {
   margin: 4px 0 0;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.35;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .studio-header-meta {
@@ -89,13 +85,11 @@
   min-height: 28px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(144, 164, 208, 0.12);
+  background: var(--fill-2);
+  border: 1px solid var(--border-default);
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 

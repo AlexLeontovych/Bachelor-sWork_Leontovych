@@ -1,0 +1,237 @@
+.experiments-panel .is-spinning {
+  animation: app-spin 0.9s linear infinite;
+}
+
+.experiments-form,
+.experiments-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--fill-1);
+  animation: ui-rise 0.3s var(--ease-out) both;
+}
+
+.experiments-card {
+  background: var(--surface);
+}
+
+.experiments-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.experiments-variants legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.experiments-variant-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.experiments-variant-option strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.experiments-variant-option input,
+.experiments-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+.experiments-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.experiments-status {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--fill-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.experiments-status--running {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.experiments-status--paused {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.experiments-status--completed {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.experiments-verdict {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.experiments-verdict.is-conclusive {
+  color: var(--success-text);
+  font-weight: 500;
+}
+
+/* Таблиця рук */
+
+.experiments-table {
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.experiments-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) 70px 90px 70px minmax(150px, 1.4fr) 80px;
+  align-items: center;
+  gap: 12px;
+  min-width: 720px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.experiments-row--head {
+  border-top: 0;
+  background: var(--fill-1);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.experiments-row.is-off {
+  opacity: 0.55;
+}
+
+.experiments-arm-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.experiments-arm-name strong {
+  font-weight: 500;
+}
+
+.experiments-arm-name small {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.experiments-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.experiments-probability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.experiments-bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fill-3);
+}
+
+.experiments-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.5s var(--ease-out);
+}
+
+.experiments-probability .experiments-number {
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Підключення та тестовий трафік */
+
+.experiments-connect {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.experiments-connect summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.experiments-connect p {
+  margin: 8px 0;
+  line-height: 18px;
+}
+
+.experiments-connect pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--fill-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.experiments-test {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--violet-border);
+  border-radius: 8px;
+  background: var(--violet-soft);
+}
+
+.experiments-test > strong {
+  font-size: 13px;
+  color: var(--violet-text);
+}
+
+.experiments-test-rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}

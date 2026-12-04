@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { supabase } from '../lib/supabase'
+import { supabase, getSessionUser } from '../lib/supabase'
 import { createLogger } from '../lib/logger'
 
 const logger = createLogger({ scope: 'notificationService' })
@@ -146,14 +146,7 @@ export const markProjectNotificationRead = async (notificationId: string): Promi
  */
 export const markAllProjectNotificationsRead = async (): Promise<void> => {
   try {
-    const {
-      data: { user },
-      error: userError
-    } = await supabase.auth.getUser()
-
-    if (userError) {
-      throw userError
-    }
+    const user = await getSessionUser()
 
     if (!user) {
       throw new Error('User authentication is required to update notifications.')
@@ -184,14 +177,7 @@ export const markAllProjectNotificationsRead = async (): Promise<void> => {
  */
 export const clearProjectNotifications = async (): Promise<void> => {
   try {
-    const {
-      data: { user },
-      error: userError
-    } = await supabase.auth.getUser()
-
-    if (userError) {
-      throw userError
-    }
+    const user = await getSessionUser()
 
     if (!user) {
       throw new Error('User authentication is required to clear notifications.')

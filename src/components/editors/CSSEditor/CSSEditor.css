@@ -25,9 +25,9 @@
 
 .css-editor-section {
   padding: 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(144, 164, 208, 0.1);
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--fill-1);
 }
 
 .css-editor-section-heading,
@@ -35,10 +35,8 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .css-token-grid {
@@ -50,15 +48,15 @@
 
 .css-token-card {
   padding: 10px;
-  border-radius: 14px;
-  border: 1px solid rgba(144, 164, 208, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--fill-1);
 }
 
 .css-token-swatch {
   height: 56px;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
 
 .css-token-card strong,
@@ -80,8 +78,8 @@
 
 .css-typography-ramp {
   margin-top: 10px;
-  border-radius: 16px;
-  border: 1px solid rgba(144, 164, 208, 0.08);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
@@ -90,7 +88,7 @@
   grid-template-columns: 132px minmax(0, 1fr);
   gap: 14px;
   padding: 14px;
-  border-bottom: 1px solid rgba(144, 164, 208, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .css-typography-row:last-child {
@@ -104,10 +102,8 @@
 
 .css-typography-meta span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .css-typography-meta small {
@@ -119,9 +115,9 @@
 .css-typography-sample {
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.6vw, 1.7rem);
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .editor-modal-workspace.css-editor-workspace {
@@ -134,7 +130,7 @@
 }
 
 .editor-modal-workspace.css-editor-workspace .monaco-editor {
-  border-radius: 16px;
+  border-radius: 10px;
 }
 
 .css-editor-sidebar {
@@ -146,17 +142,17 @@
 .css-editor-rule-preview,
 .css-editor-sidebar-nav {
   padding: 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(144, 164, 208, 0.1);
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--fill-1);
 }
 
 .css-editor-rule-card {
   margin-top: 10px;
   padding: 12px;
-  border-radius: 14px;
-  background: rgba(5, 9, 19, 0.72);
-  color: #dce8ff;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-text);
 }
 
 .css-editor-rule-card svg {

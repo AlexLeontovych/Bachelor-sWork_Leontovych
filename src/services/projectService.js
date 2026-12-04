@@ -1,9 +1,13 @@
-import { supabase } from '../lib/supabase'
+import { supabase, getSessionUser } from '../lib/supabase'
 import {
   getWorkflowTeamRole,
   normalizeProjectStatus
 } from '../components/shared/utils/projectWorkflow'
 import { getCurrentWorkspaceProfile } from './workspaceService'
+import { createProjectRowCache } from './projectRowCache'
+
+const PROJECT_VERSION_COLUMNS = 'id, updated_at'
+const projectRowCache = createProjectRowCache()
 
 // Допоміжна функція для логування з часом
 const logWithTime = (message, data = null) => {
@@ -30,13 +34,17 @@ const getCurrentActorContext = async (workspaceId = null) => {
   const actorStartTime = performance.now()
 
   try {
-    const { data: { user }, error: userError } = await supabase.auth.getUser()
-    const actorDuration = (performance.now() - actorStartTime).toFixed(2)
+    let user = null
 
-    if (userError) {
-      logError(`getCurrentActorContext: Помилка отримання користувача (${actorDuration}ms)`, userError)
+    try {
+      user = await getSessionUser()
+    } catch (userError) {
+      const failedDuration = (performance.now() - actorStartTime).toFixed(2)
+      logError(`getCurrentActorContext: Помилка отримання користувача (${failedDuration}ms)`, userError)
       throw userError
     }
+
+    const actorDuration = (performance.now() - actorStartTime).toFixed(2)
 
     if (!user) {
       throw new Error('User not authenticated')
@@ -94,44 +102,46 @@ export const getUserProjects = async (workspaceId) => {
       throw new Error('A workspace identifier is required to load projects.')
     }
 
-    const { user, profile } = await getCurrentActorContext(workspaceId)
-    const query = supabase
+    // Легкий перелік: лише id та updated_at. Повні рядки (із зображеннями
+    // у base64) довантажуються тільки для змінених проєктів — див. projectRowCache.
+    const queryStartTime = performance.now()
+    const { data: versions, error } = await supabase
       .from('projects')
-      .select('*')
+      .select(PROJECT_VERSION_COLUMNS)
       .eq('workspace_id', workspaceId)
       .order('created_at', { ascending: false })
 
-    const queryStartTime = performance.now()
-    const { data, error } = await query
-    
     const queryDuration = (performance.now() - queryStartTime).toFixed(2)
-    const totalDuration = (performance.now() - startTime).toFixed(2)
-
-    logWithTime(`getUserProjects: Результат запиту (${queryDuration}ms)`, {
-      dataCount: data ? data.length : 0,
-      hasData: !!data,
-      hasError: !!error,
-      error: error ? {
-        message: error.message,
-        code: error.code,
-        details: error.details,
-        hint: error.hint
-      } : null
-    })
 
     if (error) {
-      logError(`getUserProjects: Помилка отримання проєктів (загалом ${totalDuration}ms)`, error)
+      const failedDuration = (performance.now() - startTime).toFixed(2)
+      logError(`getUserProjects: Помилка отримання проєктів (загалом ${failedDuration}ms)`, error)
       throw error
     }
-    
-    logWithTime(`getUserProjects: Успішно (загалом ${totalDuration}ms)`, {
-      projectsCount: data?.length || 0,
-      userId: user.id,
-      role: profile.role,
-      teamRole: getWorkflowTeamRole(profile),
+
+    let fetchedRowsCount = 0
+    const data = await projectRowCache.resolve(versions || [], async (projectIds) => {
+      const { data: rows, error: rowsError } = await supabase
+        .from('projects')
+        .select('*')
+        .in('id', projectIds)
+
+      if (rowsError) {
+        throw rowsError
+      }
+
+      fetchedRowsCount += rows?.length || 0
+      return rows || []
+    })
+
+    const totalDuration = (performance.now() - startTime).toFixed(2)
+
+    logWithTime(`getUserProjects: Успішно (перелік ${queryDuration}ms, загалом ${totalDuration}ms)`, {
+      projectsCount: data.length,
+      fetchedRowsCount,
       workspaceId
     })
-    return data || []
+    return data
   } catch (error) {
     const duration = (performance.now() - startTime).toFixed(2)
     logError(`getUserProjects: Критична помилка (${duration}ms)`, error)
@@ -290,7 +300,11 @@ export const createProject = async (projectData, workspaceId) => {
 
     const { user, profile } = await getCurrentActorContext(workspaceId)
     const workflowTeamRole = getWorkflowTeamRole(profile)
-    const isWorkspaceLead = profile.role === 'admin' || profile.workspace_role === 'owner' || profile.workspaceRole === 'owner'
+    // Лід — це адміністратор, власник простору або учасник із workflow-роллю lead (H-3)
+    const isWorkspaceLead = profile.role === 'admin' ||
+      profile.workspace_role === 'owner' ||
+      profile.workspaceRole === 'owner' ||
+      workflowTeamRole === 'lead'
 
     if (!isWorkspaceLead && workflowTeamRole !== 'developer') {
       throw new Error('Only team leads and developers can create projects.')
@@ -370,8 +384,7 @@ export const updateProject = async (projectId, updates) => {
   const startTime = performance.now()
   logWithTime('updateProject: Початок оновлення проєкту', {
     projectId,
-    updatesKeys: Object.keys(updates),
-    updates
+    updatesKeys: Object.keys(updates)
   })
   
   try {
@@ -397,9 +410,10 @@ export const updateProject = async (projectId, updates) => {
       })
     }
     if (updates.cssCode !== undefined || updates.css_code !== undefined) {
-      updateData.css_code = updates.cssCode || updates.css_code
+      // ?? замість ||: порожній рядок — це валідне значення «CSS очищено»
+      updateData.css_code = updates.cssCode ?? updates.css_code ?? ''
       logWithTime('updateProject: Оновлення CSS коду', {
-        cssCodeLength: (updates.cssCode || updates.css_code)?.length || 0
+        cssCodeLength: updateData.css_code.length
       })
     }
     if (updates.sceneBackground !== undefined || updates.scene_background !== undefined) {
@@ -438,8 +452,7 @@ export const updateProject = async (projectId, updates) => {
     
     logWithTime('updateProject: Підготовка даних для оновлення', {
       projectId,
-      updateDataKeys: Object.keys(updateData),
-      updateData
+      updateDataKeys: Object.keys(updateData)
     })
     
     logWithTime('updateProject: Оновлення проєкту в БД')
@@ -467,7 +480,9 @@ export const updateProject = async (projectId, updates) => {
       projectId: data?.id,
       updatedFields: Object.keys(updateData)
     })
-    
+
+    projectRowCache.set(data)
+
     return data
   } catch (error) {
     const duration = (performance.now() - startTime).toFixed(2)
@@ -497,6 +512,8 @@ export const deleteProject = async (projectId) => {
       throw error
     }
     
+    projectRowCache.delete(projectId)
+
     logWithTime(`deleteProject: Проєкт видалено успішно (загалом ${totalDuration}ms)`, {
       projectId
     })

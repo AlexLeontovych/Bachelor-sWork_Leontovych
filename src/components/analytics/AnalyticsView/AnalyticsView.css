@@ -1,0 +1,502 @@
+/*
+ * Кольори рядів — задокументована палітра, перевірена на розрізнюваність (зокрема при дальтонізмі)
+ * окремо для світлої та темної поверхні. Колір закріплений за рядом, а не за його місцем у списку.
+ */
+.analytics-view {
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --status-critical: #d03b3b;
+  --chart-grid: var(--border-subtle);
+  --chart-axis: var(--border-strong);
+  min-height: 100vh;
+}
+
+:root[data-theme='dark'] .analytics-view,
+.theme-dark .analytics-view {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+}
+
+.analytics-page {
+  padding-top: 24px;
+}
+
+.analytics-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analytics-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.analytics-subtitle {
+  max-width: 680px;
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+/* Фільтр періоду: один ряд над усім, що він охоплює */
+
+.analytics-filters {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--fill-2);
+}
+
+.analytics-filter {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.analytics-filter:hover {
+  color: var(--text-primary);
+}
+
+.analytics-filter.is-active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.analytics-data,
+.analytics-lab-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: opacity 0.2s ease;
+}
+
+.analytics-data.is-refreshing,
+.analytics-lab-result.is-refreshing {
+  opacity: 0.55;
+}
+
+.analytics-placeholder {
+  height: 220px;
+  background: var(--fill-2);
+  animation: ui-fade 0.8s ease-in-out infinite alternate;
+}
+
+/* Плитки показників */
+
+.analytics-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.analytics-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  animation: ui-rise 0.4s var(--ease-out) both;
+}
+
+.analytics-tile-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.analytics-tile-value {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.analytics-tile-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Картки */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  animation: ui-rise 0.4s var(--ease-out) both;
+}
+
+.analytics-card--wide {
+  grid-column: 1 / -1;
+}
+
+.analytics-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.analytics-hint,
+.analytics-empty {
+  max-width: 760px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-muted);
+}
+
+.analytics-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 13px;
+}
+
+/* Графіки: висота включає смугу підписів осі */
+
+.analytics-chart {
+  width: 100%;
+  height: 240px;
+}
+
+.analytics-chart--tall {
+  height: 320px;
+}
+
+.analytics-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.analytics-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.analytics-legend i.is-box {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.analytics-legend i.is-line {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.analytics-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.analytics-tooltip-title {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.analytics-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.analytics-tooltip-row i {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.analytics-tooltip-row strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Горизонтальні смуги: один ряд — один колір, значення біля кінця смуги */
+
+.analytics-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.analytics-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.analytics-bar-name {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analytics-bar-track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--fill-2);
+}
+
+.analytics-bar-track > span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+  transition: width 0.5s var(--ease-out);
+}
+
+.analytics-bar-value {
+  min-width: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.analytics-bar-note {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Таблиці */
+
+.analytics-table-toggle {
+  font-size: 13px;
+}
+
+.analytics-table-toggle summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.analytics-table-toggle summary:hover {
+  color: var(--text-primary);
+}
+
+.analytics-table-toggle .analytics-table {
+  margin-top: 8px;
+}
+
+.analytics-table-scroll {
+  overflow-x: auto;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.analytics-table th,
+.analytics-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.analytics-table th {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.analytics-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.analytics-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  border-radius: 1px;
+  vertical-align: middle;
+}
+
+/* Форма моделювання */
+
+.analytics-lab-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(110px, 1fr)) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.analytics-lab-form .analytics-primary {
+  margin-top: 25px;
+}
+
+.analytics-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.analytics-field > span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.analytics-field small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+.analytics-field input,
+.analytics-field select {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.analytics-field input:hover,
+.analytics-field select:hover {
+  border-color: var(--text-subtle);
+}
+
+.analytics-field input:focus,
+.analytics-field select:focus {
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.analytics-field input[aria-invalid='true'] {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+}
+
+.analytics-primary,
+.analytics-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.analytics-primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.analytics-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.analytics-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.analytics-secondary {
+  align-self: flex-start;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.analytics-secondary:hover {
+  background: var(--fill-2);
+  border-color: var(--text-subtle);
+}
+
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analytics-lab-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-lab-form > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .analytics-lab-form .analytics-primary {
+    margin-top: 0;
+  }
+}

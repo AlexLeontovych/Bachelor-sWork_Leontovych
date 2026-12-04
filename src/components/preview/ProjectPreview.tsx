@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, AlertTriangle, Pause, Play, Repeat2 } from 'lucide-react'
-import { gsap } from 'gsap'
 import { CANVAS_DIMENSIONS, DEFAULT_CODE } from '../shared/utils/constants'
+import {
+  createSandboxSession,
+  inlineLayerImages,
+  toSandboxLayers,
+  type SandboxSession
+} from '../../lib/creativeSandbox'
+import { hydrateLayerAssets } from '../../services/assetService'
 import desktopMonitorUrl from '../../assets/preview/desktop-monitor.png'
 import phonePortraitUrl from '../../assets/preview/phone-portrait.png'
 import './ProjectPreview.css'
@@ -21,6 +27,7 @@ interface PreviewLayer {
   width?: number
   height?: number
   opacity?: number
+  visible?: boolean
   rotation?: number
   text?: string
   fontSize?: number
@@ -47,10 +54,6 @@ const getCanvasDimensions = (format: PreviewFormat) => (
   CANVAS_DIMENSIONS[format] || CANVAS_DIMENSIONS.landscape
 )
 
-const getLayerKey = (layer: PreviewLayer, index: number) => (
-  String(layer.id || layer.elementId || `preview-layer-${index}`)
-)
-
 const PLAYBACK_RATES = [0.5, 1, 1.5, 2]
 
 const formatTimelineTime = (seconds: number) => {
@@ -61,20 +64,12 @@ const formatTimelineTime = (seconds: number) => {
   return `${String(minutes).padStart(2, '0')}:${remainingSeconds.toFixed(1).padStart(4, '0')}`
 }
 
-const applyTimelineLoopMode = (timeline: gsap.core.Timeline, isLooping: boolean) => {
-  timeline.repeat(isLooping ? -1 : 0)
-
-  if (isLooping) {
-    return
-  }
-
-  timeline.getChildren(true, true, true).forEach((animation) => {
-    animation.repeat(0)
-  })
-}
-
 /**
  * Renders a routed project preview inside the matching device mockup.
+ *
+ * Код анімації та CSS проєкту виконуються не тут, а в ізольованому iframe
+ * (див. lib/creativeSandbox): компонент лише надсилає команди керування і
+ * відображає стан, який повертає пісочниця.
  */
 const ProjectPreview = ({
   projectName = 'Creative',
@@ -88,12 +83,12 @@ const ProjectPreview = ({
   sceneBorderColor = '#000000',
   onBack
 }: ProjectPreviewProps) => {
-  const stageRef = useRef<HTMLDivElement | null>(null)
+  const frameRef = useRef<HTMLIFrameElement | null>(null)
   const viewportRef = useRef<HTMLDivElement | null>(null)
-  const timelineRef = useRef<gsap.core.Timeline | null>(null)
+  const sessionRef = useRef<SandboxSession | null>(null)
   const playbackRateRef = useRef(1)
   const isLoopingRef = useRef(false)
-  const hasCompletedPlaybackRef = useRef(false)
+  const [isReady, setIsReady] = useState(false)
   const [stageScale, setStageScale] = useState(1)
   const [animationError, setAnimationError] = useState('')
   const [isPlaying, setIsPlaying] = useState(false)
@@ -167,105 +162,78 @@ const ProjectPreview = ({
   }, [canvasDimensions.height, canvasDimensions.width])
 
   useEffect(() => {
-    let timeline: gsap.core.Timeline | null = null
     let isCancelled = false
-    let lastSyncedTime = -1
+    let session: SandboxSession | null = null
 
-    const syncTimelineClock = () => {
-      const activeTimeline = timelineRef.current
+    setAnimationError('')
+    setCurrentTime(0)
+    setDuration(0)
+    setIsPlaying(false)
+    setIsReady(false)
 
-      if (!activeTimeline) {
-        return
-      }
-
-      const nextDuration = activeTimeline.duration()
-      const nextTime = Math.min(activeTimeline.time(), nextDuration)
-      const hasReachedEnd = nextDuration > 0 && nextTime >= nextDuration - 0.03
-
-      if (!isLoopingRef.current && (hasCompletedPlaybackRef.current || hasReachedEnd)) {
-        hasCompletedPlaybackRef.current = true
-        activeTimeline.pause(nextDuration, false)
-        setCurrentTime(nextDuration)
-        setDuration(nextDuration)
-        setIsPlaying(false)
-        return
-      }
-
-      if (Math.abs(nextTime - lastSyncedTime) >= 0.04 || nextTime === 0 || nextTime === nextDuration) {
-        lastSyncedTime = nextTime
-        setCurrentTime(nextTime)
-      }
-
-      setDuration(nextDuration)
-      setIsPlaying(!activeTimeline.paused() && nextTime < nextDuration)
-    }
-
-    const runAnimation = async () => {
+    const startSandbox = async () => {
       try {
-        setAnimationError('')
-        setCurrentTime(0)
-        setDuration(0)
-        setIsPlaying(false)
-        hasCompletedPlaybackRef.current = false
+        const frame = frameRef.current
 
-        const stage = stageRef.current
-
-        if (!stage || preparedLayers.length === 0) {
+        if (!frame) {
           return
         }
 
-        const imageElements = Array.from(stage.querySelectorAll('img'))
-
-        await Promise.all(
-          imageElements.map((imageElement) => new Promise<void>((resolve) => {
-            if (imageElement.complete) {
-              resolve()
-              return
-            }
-
-            imageElement.addEventListener('load', () => resolve(), { once: true })
-            imageElement.addEventListener('error', () => resolve(), { once: true })
-          }))
-        )
+        // Файли зі Storage довантажуються (з кешу сеансу), після чого зображення
+        // перетворюються на data:-URL: ні Storage, ні blob:-посилання застосунку
+        // всередині iframe недоступні.
+        const layersWithImages = await inlineLayerImages(await hydrateLayerAssets(preparedLayers))
 
         if (isCancelled) {
           return
         }
 
-        const wrapperBody = `
-          const timeline = gsap.timeline()
-          timeline${code || DEFAULT_CODE}
-          return timeline
-        `
-        const timelineFactory = new Function('gsap', 'images', 'container', wrapperBody)
-        const nextTimeline = timelineFactory(gsap, [], stage)
+        session = createSandboxSession({
+          iframe: frame,
+          config: {
+            mode: 'preview',
+            width: canvasDimensions.width,
+            height: canvasDimensions.height,
+            background: sceneBackground,
+            borderStyle: sceneBorderStyle,
+            borderColor: sceneBorderColor,
+            code: code || DEFAULT_CODE,
+            cssCode,
+            layers: toSandboxLayers(layersWithImages)
+          },
+          onState: (state) => {
+            if (isCancelled) {
+              return
+            }
 
-        if (!nextTimeline || typeof nextTimeline.play !== 'function') {
-          throw new Error('Animation timeline was not created.')
+            setCurrentTime(state.time)
+            setDuration(state.duration)
+            setIsPlaying(state.playing)
+          },
+          onError: (message) => {
+            if (!isCancelled) {
+              setAnimationError(message)
+            }
+          }
+        })
+        sessionRef.current = session
+
+        const nextDuration = await session.ready
+
+        if (isCancelled) {
+          return
         }
 
-        timeline = nextTimeline
-        timelineRef.current = nextTimeline
-        applyTimelineLoopMode(timeline, isLoopingRef.current)
-        timeline.timeScale(playbackRateRef.current)
-        timeline.eventCallback('onComplete', () => {
-          if (isLoopingRef.current) {
-            return
-          }
+        const hasTimeline = preparedLayers.length > 0
 
-          const timelineDuration = timeline?.duration() || 0
-          hasCompletedPlaybackRef.current = true
-          if (timeline) {
-            applyTimelineLoopMode(timeline, false)
-          }
-          timeline?.pause(timelineDuration, false)
-          setCurrentTime(timelineDuration)
-          setIsPlaying(false)
-        })
-        timeline.play(0)
-        setDuration(timeline.duration())
-        setIsPlaying(true)
-        gsap.ticker.add(syncTimelineClock)
+        setDuration(nextDuration)
+        setIsReady(hasTimeline)
+        setIsPlaying(hasTimeline && nextDuration > 0)
+        session.send('rate', playbackRateRef.current)
+
+        if (isLoopingRef.current) {
+          session.send('loop', true)
+        }
       } catch (error) {
         if (!isCancelled) {
           setAnimationError(error instanceof Error ? error.message : 'Unable to run the preview animation.')
@@ -273,103 +241,55 @@ const ProjectPreview = ({
       }
     }
 
-    void runAnimation()
+    void startSandbox()
 
     return () => {
       isCancelled = true
-      gsap.ticker.remove(syncTimelineClock)
-      timelineRef.current = null
-      timeline?.kill()
+      sessionRef.current = null
+      session?.dispose()
     }
-  }, [code, preparedLayers])
+  }, [
+    code,
+    cssCode,
+    preparedLayers,
+    canvasDimensions.width,
+    canvasDimensions.height,
+    sceneBackground,
+    sceneBorderStyle,
+    sceneBorderColor
+  ])
 
   const handleTogglePlayback = () => {
-    const timeline = timelineRef.current
-
-    if (!timeline) {
-      return
-    }
-
-    const timelineDuration = timeline.duration()
-
-    if (timeline.time() >= timelineDuration) {
-      hasCompletedPlaybackRef.current = false
-      timeline.restart()
-      setIsPlaying(true)
-      return
-    }
-
-    if (timeline.paused()) {
-      if (hasCompletedPlaybackRef.current) {
-        hasCompletedPlaybackRef.current = false
-        timeline.restart()
-        setIsPlaying(true)
-        return
-      }
-
-      timeline.play()
-      setIsPlaying(true)
-      return
-    }
-
-    timeline.pause()
-    setIsPlaying(false)
+    sessionRef.current?.send('toggle')
   }
 
   const handlePlaybackRateChange = (nextRate: number) => {
     playbackRateRef.current = nextRate
     setPlaybackRate(nextRate)
-    timelineRef.current?.timeScale(nextRate)
+    sessionRef.current?.send('rate', nextRate)
   }
 
   const handleToggleLoop = () => {
     const nextLooping = !isLoopingRef.current
-    const timeline = timelineRef.current
 
     isLoopingRef.current = nextLooping
-    if (nextLooping) {
-      hasCompletedPlaybackRef.current = false
-    }
     setIsLooping(nextLooping)
-
-    if (!timeline) {
-      return
-    }
-
-    applyTimelineLoopMode(timeline, nextLooping)
-
-    if (nextLooping && timeline.time() >= timeline.duration()) {
-      timeline.restart()
-      setIsPlaying(true)
-      return
-    }
-
-    if (!nextLooping && timeline.time() >= timeline.duration()) {
-      hasCompletedPlaybackRef.current = true
-      timeline.pause(timeline.duration(), false)
-      setCurrentTime(timeline.duration())
-      setIsPlaying(false)
-    }
+    sessionRef.current?.send('loop', nextLooping)
   }
 
   const handleTimelineSeek = (value: string) => {
-    const timeline = timelineRef.current
     const nextTime = Number(value)
 
-    if (!timeline || Number.isNaN(nextTime)) {
+    if (!sessionRef.current || Number.isNaN(nextTime)) {
       return
     }
 
-    timeline.time(Math.min(Math.max(nextTime, 0), duration || timeline.duration()), false)
-    hasCompletedPlaybackRef.current = nextTime >= timeline.duration() - 0.03 && !isLoopingRef.current
     setCurrentTime(nextTime)
-    setIsPlaying(!timeline.paused() && nextTime < timeline.duration())
+    sessionRef.current.send('seek', nextTime)
   }
 
   return (
-    <main className="project-preview-page">
-      <style>{cssCode}</style>
-
+    <main className="project-preview-page theme-dark">
       <header className="project-preview-header">
         <button type="button" className="project-preview-back" onClick={onBack}>
           <ArrowLeft size={16} />
@@ -397,67 +317,17 @@ const ProjectPreview = ({
         />
 
         <div className="project-preview-screen" ref={viewportRef}>
-          <div
+          <iframe
+            ref={frameRef}
             className="project-preview-stage"
-            ref={stageRef}
+            title={`${projectName} preview`}
+            sandbox="allow-scripts"
             style={{
               width: `${canvasDimensions.width}px`,
               height: `${canvasDimensions.height}px`,
-              backgroundColor: sceneBackground,
-              border: sceneBorderStyle !== 'none' ? `1px ${sceneBorderStyle} ${sceneBorderColor}` : 'none',
               transform: `translate(-50%, -50%) scale(${stageScale})`
             }}
-          >
-            {preparedLayers.map((layer, index) => (
-              <div
-                key={getLayerKey(layer, index)}
-                className="project-preview-layer"
-                style={{
-                  left: `${layer.x || 0}px`,
-                  top: `${layer.y || 0}px`,
-                  zIndex: layer.zIndex
-                }}
-              >
-                {layer.type === 'text' ? (
-                  <div
-                    id={layer.elementId}
-                    className="preview-text"
-                    data-image-index={index}
-                    style={{
-                      width: layer.width ? `${layer.width}px` : 'auto',
-                      opacity: layer.opacity ?? 1,
-                      transform: layer.rotation ? `rotate(${layer.rotation}deg)` : 'none',
-                      transformOrigin: 'center center',
-                      fontSize: `${layer.fontSize || 16}px`,
-                      fontFamily: layer.fontFamily || 'Arial',
-                      color: layer.color || '#000000',
-                      fontWeight: layer.fontWeight || 'normal',
-                      textAlign: layer.textAlign || 'left'
-                    }}
-                  >
-                    {layer.text || 'New text'}
-                  </div>
-                ) : (
-                  <img
-                    id={layer.elementId}
-                    src={layer.base64 || layer.url || ''}
-                    alt={layer.name || 'Preview layer'}
-                    className="preview-image"
-                    data-image-index={index}
-                    style={{
-                      width: layer.width ? `${layer.width}px` : 'auto',
-                      height: layer.height ? `${layer.height}px` : 'auto',
-                      maxWidth: `${canvasDimensions.width}px`,
-                      maxHeight: `${canvasDimensions.height}px`,
-                      opacity: layer.opacity ?? 1,
-                      transform: layer.rotation ? `rotate(${layer.rotation}deg)` : 'none',
-                      transformOrigin: 'center center'
-                    }}
-                  />
-                )}
-              </div>
-            ))}
-          </div>
+          />
         </div>
       </section>
 
@@ -466,7 +336,7 @@ const ProjectPreview = ({
           type="button"
           className="project-preview-control-button"
           onClick={handleTogglePlayback}
-          disabled={!timelineRef.current || Boolean(animationError)}
+          disabled={!isReady || Boolean(animationError)}
           aria-label={isPlaying ? 'Pause preview timeline' : 'Play preview timeline'}
         >
           {isPlaying ? <Pause size={16} /> : <Play size={16} />}
@@ -476,7 +346,7 @@ const ProjectPreview = ({
           type="button"
           className={`project-preview-control-button project-preview-loop-button ${isLooping ? 'active' : ''}`}
           onClick={handleToggleLoop}
-          disabled={!timelineRef.current || Boolean(animationError)}
+          disabled={!isReady || Boolean(animationError)}
           aria-label={isLooping ? 'Disable preview autoplay repeat' : 'Enable preview autoplay repeat'}
           aria-pressed={isLooping}
         >
@@ -495,7 +365,7 @@ const ProjectPreview = ({
             step="0.01"
             value={Math.min(currentTime, Math.max(duration, 0.01))}
             onChange={(event) => handleTimelineSeek(event.target.value)}
-            disabled={!timelineRef.current || Boolean(animationError)}
+            disabled={!isReady || Boolean(animationError)}
             aria-label="Seek preview timeline"
           />
         </div>
@@ -507,7 +377,7 @@ const ProjectPreview = ({
               type="button"
               className={`project-preview-speed-button ${playbackRate === rate ? 'active' : ''}`}
               onClick={() => handlePlaybackRateChange(rate)}
-              disabled={!timelineRef.current || Boolean(animationError)}
+              disabled={!isReady || Boolean(animationError)}
             >
               {rate}x
             </button>

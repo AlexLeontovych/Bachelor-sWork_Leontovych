@@ -5,6 +5,7 @@ import {
   Contact,
   FolderKanban,
   Hammer,
+  Palette,
   Plus,
   Rocket,
   Shield,
@@ -28,6 +29,7 @@ import WorkspaceTab from './tabs/WorkspaceTab'
 import ProjectsTab from './tabs/ProjectsTab'
 import UsersTab from './tabs/UsersTab'
 import MemberProfileTab from './tabs/MemberProfileTab'
+import BrandKitPanel from '../../brand/BrandKitPanel/BrandKitPanel'
 import './UserCabinet.css'
 
 const UserCabinet = ({
@@ -500,6 +502,7 @@ const UserCabinet = ({
       ? { id: 'workspace', label: 'Workspace', icon: Building2 }
       : null,
     { id: 'projects', label: `Projects (${projects.length})`, icon: FolderKanban },
+    activeWorkspace ? { id: 'brands', label: 'Brand kit', icon: Palette } : null,
     selectedWorkspaceMember
       ? { id: 'member', label: 'Member profile', icon: UserIcon }
       : null,
@@ -673,6 +676,10 @@ const UserCabinet = ({
                 onDeleteProject={onDeleteProject}
                 onRemoveProjectLocally={handleProjectRemovedLocally}
               />
+            )}
+
+            {visibleActiveTab === 'brands' && activeWorkspace && (
+              <BrandKitPanel workspaceId={activeWorkspace.workspaceId} />
             )}
 
             {visibleActiveTab === 'member' && selectedWorkspaceMember && (

@@ -29,6 +29,24 @@ if (!supabaseUrl || !supabaseAnonKey) {
 console.log(`[${time}] [БД ДЕБАГ] supabase.js: Створення Supabase клієнта`)
 const clientStartTime = performance.now()
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+
+/**
+ * Повертає користувача з локально збереженої сесії без мережевого запиту.
+ * supabase.auth.getUser() щоразу звертається до сервера авторизації, тому для
+ * частих викликів у сервісах використовується ця функція. Права доступу
+ * однаково перевіряє RLS на боці бази за JWT із тієї ж сесії.
+ *
+ * @returns {Promise<import('@supabase/supabase-js').User | null>}
+ */
+export const getSessionUser = async () => {
+  const { data: { session }, error } = await supabase.auth.getSession()
+
+  if (error) {
+    throw error
+  }
+
+  return session?.user ?? null
+}
 const clientDuration = (performance.now() - clientStartTime).toFixed(2)
 const totalDuration = (performance.now() - initStartTime).toFixed(2)
 

@@ -6,8 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 28px;
-  background: rgba(2, 6, 23, 0.72);
-  backdrop-filter: blur(18px);
+  background: var(--overlay);
 }
 
 .timeline-editor-modal {
@@ -16,12 +15,11 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(124, 151, 212, 0.2);
-  border-radius: 28px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
   background:
-    radial-gradient(circle at 18% 0%, rgba(108, 158, 255, 0.22), transparent 32%),
-    linear-gradient(135deg, rgba(26, 35, 62, 0.98), rgba(8, 13, 28, 0.98));
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+    var(--surface-raised);
+  box-shadow: var(--shadow-lg);
   color: var(--text-primary);
 }
 
@@ -35,13 +33,13 @@
 }
 
 .timeline-editor-header {
-  border-bottom: 1px solid rgba(144, 164, 208, 0.12);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .timeline-editor-header h2 {
   margin: 6px 0 4px;
   font-size: 32px;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .timeline-editor-header p {
@@ -56,10 +54,8 @@
   align-items: center;
   gap: 8px;
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .timeline-editor-close {
@@ -68,9 +64,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(144, 164, 208, 0.18);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
@@ -87,9 +83,9 @@
 .timeline-editor-stage,
 .timeline-editor-settings,
 .timeline-editor-track-panel {
-  border: 1px solid rgba(144, 164, 208, 0.12);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--fill-2);
 }
 
 .timeline-editor-layers,
@@ -115,9 +111,9 @@
 .timeline-editor-layer,
 .timeline-editor-row {
   width: 100%;
-  border: 1px solid rgba(144, 164, 208, 0.1);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--fill-2);
   color: var(--text-secondary);
   text-align: left;
 }
@@ -129,9 +125,9 @@
 .timeline-editor-layer.active,
 .timeline-editor-row.active,
 .timeline-editor-preset.active {
-  border-color: rgba(108, 158, 255, 0.58);
-  background: rgba(108, 158, 255, 0.16);
-  color: #eef4ff;
+  border-color: var(--accent-border);
+  background: var(--accent-soft-strong);
+  color: var(--text-primary);
 }
 
 .timeline-editor-layer span,
@@ -147,7 +143,7 @@
 .timeline-editor-layer small {
   margin-top: 4px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .timeline-editor-add,
@@ -159,29 +155,29 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid transparent;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .timeline-editor-add,
 .timeline-editor-primary {
-  background: linear-gradient(135deg, #7b99ff, #5f6dff);
-  color: #ffffff;
-  box-shadow: 0 14px 34px rgba(95, 109, 255, 0.28);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
 }
 
 .timeline-editor-secondary {
   padding: 0 18px;
-  border-color: rgba(144, 164, 208, 0.14);
-  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--border-default);
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
 .timeline-editor-delete {
-  border-color: rgba(251, 113, 133, 0.2);
-  background: rgba(251, 113, 133, 0.08);
-  color: #fecdd3;
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
 }
 
 .timeline-editor-add:disabled,
@@ -204,10 +200,8 @@
   gap: 12px;
   margin-bottom: 14px;
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .timeline-editor-row {
@@ -228,7 +222,7 @@
 }
 
 .timeline-editor-row-name {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .timeline-editor-track {
@@ -236,7 +230,7 @@
   height: 18px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.055);
+  background: var(--fill-2);
 }
 
 .timeline-editor-segment {
@@ -244,7 +238,7 @@
   top: 0;
   bottom: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, #7b99ff, #9f7aea);
+  background: var(--accent);
 }
 
 .timeline-editor-field {
@@ -253,21 +247,19 @@
   gap: 6px;
   color: var(--text-secondary);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .timeline-editor-field span {
   color: var(--text-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .timeline-editor-field input,
 .timeline-editor-field select {
   min-height: 38px;
-  border: 1px solid rgba(144, 164, 208, 0.16);
-  border-radius: 12px;
-  background: rgba(4, 8, 18, 0.52);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface);
   color: var(--text-primary);
   padding: 0 11px;
 }
@@ -297,9 +289,9 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px;
-  border: 1px solid rgba(144, 164, 208, 0.12);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
@@ -309,10 +301,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #dce8ff;
-  font-weight: 900;
+  border-radius: 6px;
+  background: var(--fill-3);
+  color: var(--accent-text);
+  font-weight: 700;
 }
 
 .timeline-editor-preset strong {
@@ -322,9 +314,9 @@
 .timeline-editor-selected-summary,
 .timeline-editor-empty,
 .timeline-editor-error {
-  border: 1px solid rgba(144, 164, 208, 0.12);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
@@ -357,15 +349,15 @@
 .timeline-editor-error {
   margin: 0 28px 12px;
   padding: 12px 14px;
-  border-color: rgba(251, 113, 133, 0.24);
-  background: rgba(251, 113, 133, 0.08);
-  color: #fecdd3;
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
   font-size: 12px;
 }
 
 .timeline-editor-footer {
   justify-content: flex-end;
-  border-top: 1px solid rgba(144, 164, 208, 0.12);
+  border-top: 1px solid var(--border-default);
 }
 
 @media (max-width: 1080px) {
@@ -392,4 +384,14 @@
   .timeline-editor-row {
     grid-template-columns: 1fr;
   }
+}
+
+.timeline-editor-warning {
+  margin: 0 28px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--warning-border);
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: 12px;
 }

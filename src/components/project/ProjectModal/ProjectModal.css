@@ -1,6 +1,5 @@
 .project-modal-overlay {
-  background: rgba(2, 6, 14, 0.82);
-  backdrop-filter: blur(20px);
+  background: var(--overlay);
 }
 
 .project-modal-dialog {
@@ -8,14 +7,12 @@
   max-height: calc(100dvh - 36px);
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
-  border: 1px solid rgba(90, 108, 158, 0.34);
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background:
-    radial-gradient(circle at top left, rgba(120, 151, 255, 0.12), transparent 30%),
-    linear-gradient(180deg, rgba(21, 27, 42, 0.98), rgba(15, 19, 31, 0.98));
+    var(--surface-raised);
   box-shadow:
-    0 36px 96px rgba(0, 0, 0, 0.46),
-    0 0 0 1px rgba(255, 255, 255, 0.02);
+    0 0 0 1px var(--border-subtle), var(--shadow-lg);
 }
 
 .project-modal-header {
@@ -35,10 +32,10 @@
   height: 38px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  border: 1px solid rgba(120, 151, 255, 0.18);
-  background: rgba(120, 151, 255, 0.12);
-  color: #dbe7ff;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .project-modal-heading__copy {
@@ -48,10 +45,8 @@
 
 .project-modal-eyebrow {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .project-modal-subtitle {
@@ -81,7 +76,7 @@
 
 .project-modal-content::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(120, 151, 255, 0.28);
+  background: var(--accent-soft-strong);
 }
 
 .project-modal-section {
@@ -92,10 +87,8 @@
 
 .project-modal-section-label {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .project-modal-orientation-grid {
@@ -111,11 +104,10 @@
   gap: 16px;
   min-height: 116px;
   padding: 18px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
-    rgba(18, 23, 36, 0.92);
+    var(--surface);
   color: var(--text-primary);
   text-align: left;
   transition:
@@ -126,14 +118,13 @@
 
 .project-modal-orientation-card:hover {
   transform: translateY(-1px);
-  border-color: rgba(120, 151, 255, 0.2);
+  border-color: var(--accent-border);
 }
 
 .project-modal-orientation-card.active {
-  border-color: rgba(120, 151, 255, 0.54);
+  border-color: var(--accent-border);
   box-shadow:
-    0 0 0 1px rgba(120, 151, 255, 0.18),
-    0 18px 34px rgba(86, 118, 245, 0.16);
+    0 0 0 1px var(--focus-ring);
 }
 
 .project-modal-orientation-card__check {
@@ -145,14 +136,14 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-default);
   color: transparent;
 }
 
 .project-modal-orientation-card__check.active {
-  border-color: rgba(120, 151, 255, 0.44);
-  color: #dbe7ff;
-  background: rgba(120, 151, 255, 0.12);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 .project-modal-orientation-card__icon {
@@ -160,10 +151,10 @@
   height: 66px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  border: 1px solid rgba(120, 151, 255, 0.16);
-  background: rgba(93, 89, 171, 0.34);
-  color: #cfe0ff;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--border-strong);
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -188,7 +179,7 @@
 .project-modal-content .modal-input,
 .project-modal-content .modal-select {
   min-height: 46px;
-  border-radius: 14px;
+  border-radius: 8px;
 }
 
 .project-modal-status-select:disabled {
@@ -214,9 +205,9 @@
 .project-modal-format-pill {
   min-height: 30px;
   padding: 0 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--fill-1);
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 700;
@@ -227,15 +218,15 @@
 }
 
 .project-modal-format-pill:hover {
-  border-color: rgba(120, 151, 255, 0.18);
+  border-color: var(--accent-border);
   color: var(--text-primary);
 }
 
 .project-modal-format-pill.active {
-  border-color: rgba(120, 151, 255, 0.5);
-  background: rgba(120, 151, 255, 0.12);
-  color: #dbe7ff;
-  box-shadow: 0 14px 24px rgba(86, 118, 245, 0.16);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: none;
 }
 
 .project-modal-assignment-section {
@@ -259,11 +250,10 @@
   min-height: 46px;
   display: flex;
   align-items: center;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid var(--border-default);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)),
-    rgba(7, 11, 19, 0.76);
+    var(--surface);
   color: var(--text-muted);
   overflow: hidden;
   transition:
@@ -273,22 +263,21 @@
 }
 
 .project-modal-assignee-select-wrap:focus-within {
-  border-color: rgba(120, 151, 255, 0.44);
-  box-shadow: 0 0 0 3px rgba(120, 151, 255, 0.12);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .project-modal-assignee-select-wrap:hover {
-  border-color: rgba(120, 151, 255, 0.26);
+  border-color: var(--accent-border);
   background:
-    linear-gradient(180deg, rgba(120, 151, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    rgba(7, 11, 19, 0.8);
+    var(--surface);
 }
 
 .project-modal-assignee-select-wrap svg {
   position: absolute;
   right: 14px;
   pointer-events: none;
-  color: #b8c6ee;
+  color: var(--accent-text);
 }
 
 .project-modal-assignee-select {
@@ -309,13 +298,13 @@
 
 .project-modal-content .modal-select option,
 .project-modal-assignee-select option {
-  background-color: #101827;
-  color: #f8fbff;
+  background-color: var(--surface);
+  color: var(--text-primary);
 }
 
 .project-modal-assignee-select option:checked {
-  background-color: #2f6fd6;
-  color: #ffffff;
+  background-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .project-modal-footer {

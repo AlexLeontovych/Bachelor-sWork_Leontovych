@@ -39,9 +39,9 @@
 .motion-editor-timeline,
 .motion-editor-sidebar-note,
 .motion-editor-timeline-board {
-  border-radius: 16px;
-  border: 1px solid rgba(144, 164, 208, 0.1);
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--fill-1);
 }
 
 .motion-editor-window {
@@ -54,7 +54,7 @@
   gap: 12px;
   align-items: center;
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(144, 164, 208, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .motion-editor-window-dots {
@@ -71,22 +71,21 @@
 }
 
 .motion-editor-window-dots span:nth-child(1) {
-  background: #fb7185;
+  background: var(--danger);
 }
 
 .motion-editor-window-dots span:nth-child(2) {
-  background: #fbbf24;
+  background: var(--warning);
 }
 
 .motion-editor-window-dots span:nth-child(3) {
-  background: #34d399;
+  background: var(--success);
 }
 
 .motion-editor-window-file {
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .motion-editor-window-tabs {
@@ -95,7 +94,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
 }
 
 .motion-editor-window-tab {
@@ -105,14 +104,14 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .motion-editor-window-tab.active {
-  background: rgba(108, 158, 255, 0.14);
-  border-color: rgba(108, 158, 255, 0.22);
-  color: #dce8ff;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
 }
 
 .editor-modal-workspace.motion-editor-workspace {
@@ -126,7 +125,7 @@
 }
 
 .editor-modal-workspace.motion-editor-workspace .monaco-editor {
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 10px 10px;
 }
 
 .motion-editor-timeline,
@@ -141,10 +140,8 @@
   gap: 10px;
   margin-bottom: 10px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .motion-editor-timeline-header strong {
@@ -176,7 +173,7 @@
   position: relative;
   height: 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   overflow: hidden;
 }
 
@@ -188,19 +185,19 @@
 }
 
 .motion-editor-timeline-segment.blue {
-  background: linear-gradient(135deg, #7b99ff, #6c9eff);
+  background: var(--accent);
 }
 
 .motion-editor-timeline-segment.violet {
-  background: linear-gradient(135deg, #9f7aea, #8b5cf6);
+  background: var(--violet);
 }
 
 .motion-editor-timeline-segment.gold {
-  background: linear-gradient(135deg, #f4c55b, #d4af7a);
+  background: var(--accent);
 }
 
 .motion-editor-timeline-segment.green {
-  background: linear-gradient(135deg, #34d399, #10b981);
+  background: var(--success);
 }
 
 .motion-editor-sidebar {
@@ -213,10 +210,8 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   margin-bottom: 8px;
 }
 
@@ -228,18 +223,16 @@
 
 .motion-editor-stat-card {
   padding: 10px;
-  border-radius: 14px;
-  border: 1px solid rgba(144, 164, 208, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--fill-1);
 }
 
 .motion-editor-stat-card span {
   display: block;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .motion-editor-stat-card strong {
@@ -262,8 +255,8 @@
 
 .motion-editor-empty-state {
   padding: 18px 16px;
-  border-radius: 12px;
-  border: 1px dashed rgba(144, 164, 208, 0.16);
+  border-radius: 8px;
+  border: 1px dashed var(--border-default);
   color: var(--text-muted);
   text-align: center;
   font-size: 12px;

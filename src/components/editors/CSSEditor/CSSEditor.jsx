@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import Editor from '@monaco-editor/react'
+import { useTheme } from '../../../lib/theme'
 import { Brush, Eye, X } from 'lucide-react'
 import './CSSEditor.css'
 
 const CSSEditor = ({ cssCode, onCssChange, onApply, onClose }) => {
+  const editorTheme = useTheme() === 'dark' ? 'vs-dark' : 'light'
   const handleApply = () => {
     onApply()
   }
@@ -16,13 +18,7 @@ const CSSEditor = ({ cssCode, onCssChange, onApply, onClose }) => {
       .slice(0, 8)
 
     if (trimmedLines.length === 0) {
-      return [
-        '// Add style overrides for the current creative.',
-        '.hero {',
-        "  color: var(--text-primary);",
-        '  border-radius: 12px;',
-        '}'
-      ].join('\n')
+      return 'No overrides yet.'
     }
 
     return trimmedLines.join('\n')
@@ -35,11 +31,11 @@ const CSSEditor = ({ cssCode, onCssChange, onApply, onClose }) => {
           <div className="editor-modal-header-copy">
             <span className="editor-modal-eyebrow">
               <Brush size={14} />
-              Presentation layer
+              Code
             </span>
-            <h2 className="editor-modal-title">Visual presentation rules</h2>
+            <h2 className="editor-modal-title">CSS overrides</h2>
             <p className="editor-modal-description">
-              Style rules that shape how every layer renders.
+              Extra CSS applied to the creative on top of the layer styles.
             </p>
           </div>
           <button type="button" className="editor-modal-close" onClick={onClose}>
@@ -58,7 +54,7 @@ const CSSEditor = ({ cssCode, onCssChange, onApply, onClose }) => {
                     language="css"
                     value={cssCode}
                     onChange={(value) => onCssChange(value || '')}
-                    theme="vs-dark"
+                    theme={editorTheme}
                     options={{
                       minimap: { enabled: false },
                       fontSize: 13,
@@ -94,12 +90,6 @@ const CSSEditor = ({ cssCode, onCssChange, onApply, onClose }) => {
                   <Eye size={14} />
                   <pre>{cssPreview}</pre>
                 </div>
-              </div>
-
-              <div className="css-editor-sidebar-nav">
-                <span>Tokens</span>
-                <span>Typography</span>
-                <span>Overrides</span>
               </div>
             </aside>
           </div>

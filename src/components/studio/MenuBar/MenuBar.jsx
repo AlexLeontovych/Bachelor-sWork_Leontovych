@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react'
 import Logo from '../../shared/ui/Logo'
+import ThemeToggle from '../../shared/ui/ThemeToggle'
 import {
   canApproveProjectToProduction,
   canReopenProjectFromProduction,
@@ -378,6 +379,7 @@ const MenuBar = ({
         </div>
 
         <div className="studio-menu-actions">
+          <ThemeToggle />
           <span className={`studio-menu-state ${isSaved ? 'saved' : 'unsaved'}`}>
             {isSaved ? <CheckCircle2 size={14} /> : <Sparkles size={14} />}
             {isSaved ? 'Saved' : 'Unsaved changes'}

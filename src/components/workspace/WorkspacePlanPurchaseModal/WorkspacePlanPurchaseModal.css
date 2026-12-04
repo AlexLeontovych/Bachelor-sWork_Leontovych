@@ -7,10 +7,7 @@
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 18% 12%, rgba(124, 92, 255, 0.2), transparent 34%),
-    radial-gradient(circle at 84% 18%, rgba(96, 165, 250, 0.18), transparent 32%),
-    rgba(3, 7, 18, 0.76);
-  backdrop-filter: blur(18px);
+    var(--overlay);
 }
 
 .workspace-plan-purchase-modal {
@@ -18,16 +15,14 @@
   width: min(880px, 100%);
   max-height: calc(100vh - 48px);
   overflow: auto;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
   padding: 26px;
   background:
-    linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(10, 15, 31, 0.98)),
-    rgba(15, 23, 42, 0.92);
+    var(--surface);
   color: var(--text-primary);
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    var(--shadow-lg);
 }
 
 .workspace-plan-purchase-modal__close {
@@ -39,16 +34,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
 .workspace-plan-purchase-modal__close:hover,
 .workspace-plan-purchase-modal__close:focus-visible {
-  border-color: rgba(248, 113, 113, 0.34);
-  color: #fecaca;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
   outline: none;
 }
 
@@ -64,36 +59,33 @@
   height: 58px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  border-radius: 20px;
+  border: 1px solid var(--violet-border);
+  border-radius: 10px;
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 38%),
-    linear-gradient(135deg, rgba(124, 92, 255, 0.36), rgba(59, 130, 246, 0.22));
-  color: #efe9ff;
-  box-shadow: 0 18px 42px rgba(124, 92, 255, 0.24);
+    var(--violet-soft-strong);
+  color: var(--text-primary);
+  box-shadow: none;
 }
 
 .workspace-plan-purchase-modal__eyebrow {
   display: inline-flex;
   margin-bottom: 8px;
-  color: #a5b4fc;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .workspace-plan-purchase-modal__title {
   margin: 0;
-  color: #f8fafc;
-  font-size: clamp(26px, 4vw, 38px);
-  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
 
 .workspace-plan-purchase-modal__description {
   max-width: 680px;
   margin: 10px 0 0;
-  color: #aab6cc;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -111,20 +103,19 @@
   flex-direction: column;
   min-height: 100%;
   padding: 24px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 22px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
   background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.08), transparent 34%),
-    rgba(15, 23, 42, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    var(--surface-raised);
+  box-shadow: none;
 }
 
 .workspace-plan-purchase-card--personal {
-  border-color: rgba(251, 191, 36, 0.22);
+  border-color: var(--warning-border);
 }
 
 .workspace-plan-purchase-card--team {
-  border-color: rgba(96, 165, 250, 0.24);
+  border-color: var(--accent-border);
 }
 
 .workspace-plan-purchase-card.is-owned {
@@ -144,28 +135,26 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #dbeafe;
+  border-radius: 8px;
+  background: var(--fill-2);
+  color: var(--accent-text);
 }
 
 .workspace-plan-purchase-card__badge {
   min-height: 26px;
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--border-default);
   border-radius: 999px;
   padding: 0 10px;
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .workspace-plan-purchase-card h3 {
   margin: 0;
-  color: #f8fafc;
+  color: var(--text-primary);
   font-size: 22px;
   letter-spacing: -0.03em;
 }
@@ -173,7 +162,7 @@
 .workspace-plan-purchase-card p {
   min-height: 66px;
   margin: 8px 0 0;
-  color: #9ca8bd;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -186,13 +175,13 @@
 }
 
 .workspace-plan-purchase-card__price strong {
-  color: #f8fafc;
+  color: var(--text-primary);
   font-size: 28px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .workspace-plan-purchase-card__price span {
-  color: #7f8ba3;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -208,14 +197,14 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 9px;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.45;
 }
 
 .workspace-plan-purchase-card__benefits svg {
   margin-top: 2px;
-  color: #86efac;
+  color: var(--success-text);
 }
 
 .workspace-plan-purchase-card__button {
@@ -225,16 +214,15 @@
   justify-content: center;
   gap: 8px;
   margin-top: auto;
-  border: 1px solid rgba(96, 165, 250, 0.34);
-  border-radius: 15px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
   padding: 0 16px;
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 34%),
-    linear-gradient(135deg, rgba(96, 165, 250, 0.92), rgba(124, 92, 255, 0.88));
-  color: #f8fafc;
+    var(--accent);
+  color: var(--on-accent);
   font-size: 13px;
-  font-weight: 800;
-  box-shadow: 0 18px 42px rgba(59, 130, 246, 0.22);
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .workspace-plan-purchase-card__test-button {
@@ -243,30 +231,28 @@
   align-items: center;
   justify-content: center;
   margin-top: 10px;
-  border: 1px dashed rgba(167, 139, 250, 0.42);
-  border-radius: 14px;
+  border: 1px dashed var(--violet-border);
+  border-radius: 8px;
   padding: 0 16px;
-  background: rgba(167, 139, 250, 0.1);
-  color: #e7ddff;
+  background: var(--violet-soft);
+  color: var(--violet-text);
   font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .workspace-plan-purchase-card__test-button:hover:not(:disabled),
 .workspace-plan-purchase-card__test-button:focus-visible {
-  border-color: rgba(167, 139, 250, 0.66);
-  background: rgba(167, 139, 250, 0.16);
-  color: #ffffff;
+  border-color: var(--violet);
+  background: var(--violet-soft-strong);
+  color: var(--text-primary);
   outline: none;
 }
 
 .workspace-plan-purchase-card__button:disabled {
   cursor: not-allowed;
-  border-color: rgba(148, 163, 184, 0.16);
-  background: rgba(148, 163, 184, 0.1);
-  color: #94a3b8;
+  border-color: var(--border-default);
+  background: var(--fill-3);
+  color: var(--text-muted);
   box-shadow: none;
 }
 
@@ -277,22 +263,22 @@
 
 .workspace-plan-purchase-modal__notice {
   margin-top: 16px;
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 12px 14px;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .workspace-plan-purchase-modal__notice.success {
-  border: 1px solid rgba(34, 197, 94, 0.24);
-  background: rgba(34, 197, 94, 0.1);
-  color: #bbf7d0;
+  border: 1px solid var(--success-border);
+  background: var(--success-soft);
+  color: var(--success-text);
 }
 
 .workspace-plan-purchase-modal__notice.error {
-  border: 1px solid rgba(248, 113, 113, 0.26);
-  background: rgba(127, 29, 29, 0.2);
-  color: #fecaca;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft-strong);
+  color: var(--danger-text);
 }
 
 @media (max-width: 760px) {

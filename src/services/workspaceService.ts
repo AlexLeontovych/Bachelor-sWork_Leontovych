@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { supabase } from '../lib/supabase'
+import { supabase, getSessionUser } from '../lib/supabase'
 import { createLogger } from '../lib/logger'
 import type {
   JoinWorkspaceResult,
@@ -182,14 +182,7 @@ const expireStaleWorkspacePayments = async (): Promise<number> => {
 
 const getAuthenticatedUser = async () => {
   try {
-    const {
-      data: { user },
-      error
-    } = await supabase.auth.getUser()
-
-    if (error) {
-      throw error
-    }
+    const user = await getSessionUser()
 
     if (!user) {
       throw new Error('User authentication is required to load workspace data.')
@@ -884,6 +877,12 @@ export const createWorkspaceCheckoutSession = async (
 }
 
 /**
+ * Test payments exist only for local development. Production builds neither
+ * render the button nor call the test endpoints.
+ */
+export const isTestPaymentAvailable: boolean = Boolean(import.meta.env.DEV)
+
+/**
  * Creates a temporary test payment and immediately activates the selected workspace plan.
  *
  * @param {WorkspacePlanType} planType
@@ -896,6 +895,12 @@ export const createWorkspaceTestPaymentSession = async (
   planType: WorkspacePlanType
 ): Promise<{ workspaceId: string; orderId: string; paymentId: string }> => {
   const validatedPlanType = workspacePlanTypeSchema.parse(planType)
+
+  // Умова записана через import.meta.env.DEV напряму, щоб збирач викинув
+  // решту функції (включно з викликом RPC) із production-збірки.
+  if (!import.meta.env.DEV) {
+    throw new Error('Test payments are available only in development builds.')
+  }
 
   try {
     const { data, error } = await supabase.functions.invoke('create-test-payment-session', {

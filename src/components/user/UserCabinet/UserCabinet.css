@@ -71,14 +71,14 @@
 }
 
 .cabinet-profile-avatar {
-  border-radius: 24px;
+  border-radius: 10px;
 }
 
 .cabinet-profile-name {
   font-family: var(--font-display);
   font-size: 32px;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-profile-meta-copy {
@@ -94,9 +94,9 @@
 }
 
 .cabinet-info-row {
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   padding: 16px;
 }
 
@@ -105,10 +105,8 @@
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .cabinet-info-value {
@@ -123,10 +121,8 @@
   align-items: center;
   gap: 8px;
   color: var(--accent-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 .cabinet-panel-kicker--muted {
@@ -137,8 +133,8 @@
   margin: 10px 0 0;
   font-family: var(--font-display);
   font-size: 28px;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-password-form {
@@ -155,10 +151,8 @@
 .cabinet-field-label {
   margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .cabinet-input,
@@ -167,11 +161,11 @@
   width: 100%;
   min-height: 42px;
   padding: 0 14px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid var(--border-default);
-  background: rgba(8, 14, 27, 0.72);
+  background: var(--surface);
   color: var(--text-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: none;
 }
 
 .cabinet-input::placeholder {
@@ -183,26 +177,26 @@
 .cabinet-inline-select:focus {
   outline: none;
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 4px rgba(120, 151, 255, 0.12);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .cabinet-feedback {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: 8px;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .cabinet-feedback--error {
-  background: rgba(248, 113, 113, 0.12);
-  border: 1px solid rgba(248, 113, 113, 0.22);
-  color: #fecaca;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
 }
 
 .cabinet-feedback--success {
-  background: rgba(74, 222, 128, 0.12);
-  border: 1px solid rgba(74, 222, 128, 0.22);
-  color: #c8fbd6;
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .cabinet-member-remove-modal-overlay {
@@ -214,18 +208,15 @@
   justify-content: center;
   padding: 24px;
   background: var(--bg-overlay-strong);
-  backdrop-filter: blur(22px);
 }
 
 .cabinet-member-remove-modal {
   width: min(100%, 620px);
   overflow: hidden;
   border: 1px solid var(--border-default);
-  border-radius: 30px;
+  border-radius: 12px;
   background:
-    radial-gradient(circle at top right, rgba(248, 113, 113, 0.16), transparent 32%),
-    radial-gradient(circle at bottom left, rgba(241, 215, 163, 0.1), transparent 34%),
-    linear-gradient(180deg, rgba(14, 21, 36, 0.98), rgba(7, 10, 18, 0.98));
+    var(--surface);
   color: var(--text-primary);
   box-shadow: var(--shadow-xl);
 }
@@ -243,10 +234,10 @@
   height: 54px;
   display: grid;
   place-items: center;
-  border-radius: 20px;
-  border: 1px solid rgba(248, 113, 113, 0.3);
-  background: rgba(248, 113, 113, 0.12);
-  color: #fecaca;
+  border-radius: 10px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
 }
 
 .cabinet-member-remove-modal__eyebrow {
@@ -255,25 +246,23 @@
   gap: 10px;
   margin-bottom: 10px;
   color: var(--accent-gold);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-member-remove-modal__eyebrow::before {
   content: "";
   width: 38px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(241, 215, 163, 0.92), rgba(241, 215, 163, 0));
+  background: var(--accent);
 }
 
 .cabinet-member-remove-modal__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 2.65rem);
-  line-height: 0.96;
-  letter-spacing: -0.06em;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-member-remove-modal__description {
@@ -289,26 +278,23 @@
 
 .cabinet-member-remove-modal__summary {
   padding: 16px 18px;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
-    rgba(255, 255, 255, 0.025);
+    var(--fill-2);
 }
 
 .cabinet-member-remove-modal__summary-label {
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-member-remove-modal__summary-value {
   margin-top: 10px;
   color: var(--text-primary);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.5;
 }
 
@@ -324,21 +310,19 @@
   gap: 12px;
   padding: 20px 30px 30px;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
 }
 
 .cabinet-member-remove-modal__button {
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-member-remove-modal__button:disabled {
@@ -347,15 +331,15 @@
 }
 
 .cabinet-member-remove-modal__button-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-2);
   border-color: var(--border-default);
   color: var(--text-secondary);
 }
 
 .cabinet-member-remove-modal__button-danger {
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.28);
-  color: #fecaca;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .cabinet-panel-actions {
@@ -373,7 +357,7 @@
 .cabinet-danger-button {
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
@@ -381,14 +365,11 @@
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .cabinet-primary-button {
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 36%),
-    linear-gradient(180deg, rgba(120, 151, 255, 0.96), rgba(86, 118, 245, 0.98));
+    var(--accent);
   color: var(--text-on-accent);
 }
 
@@ -399,27 +380,27 @@
 }
 
 .cabinet-secondary-button {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-2);
   border-color: var(--border-default);
   color: var(--text-secondary);
 }
 
 .cabinet-secondary-button.danger {
-  background: rgba(248, 113, 113, 0.1);
-  border-color: rgba(248, 113, 113, 0.22);
-  color: #fecaca;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .cabinet-secondary-button.success {
-  background: rgba(74, 222, 128, 0.1);
-  border-color: rgba(74, 222, 128, 0.22);
-  color: #c8fbd6;
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
 .cabinet-danger-button {
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.22);
-  color: #fecaca;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .cabinet-workspace-stack {
@@ -458,11 +439,10 @@
   height: 56px;
   display: grid;
   place-items: center;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1px solid var(--border-default);
   background:
-    radial-gradient(circle at top left, rgba(120, 151, 255, 0.18), transparent 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    var(--fill-2);
   color: var(--accent-primary);
 }
 
@@ -470,8 +450,8 @@
   margin-top: 8px;
   font-family: var(--font-display);
   font-size: 32px;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-workspace-overview__meta {
@@ -510,20 +490,20 @@
 }
 
 .cabinet-member-grid::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   border-radius: 999px;
 }
 
 .cabinet-member-grid::-webkit-scrollbar-thumb {
-  background: rgba(120, 151, 255, 0.42);
+  background: var(--accent);
   border-radius: 999px;
 }
 
 .cabinet-member-card {
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-member-card--clickable {
@@ -538,7 +518,7 @@
 .cabinet-member-card--clickable:focus-visible {
   outline: none;
   border-color: var(--border-accent);
-  background: rgba(120, 151, 255, 0.07);
+  background: var(--accent-soft);
   transform: translateY(-1px);
 }
 
@@ -589,10 +569,8 @@
   display: block;
   margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-member-card__access-controls {
@@ -608,9 +586,9 @@
   justify-content: center;
   min-height: 140px;
   padding: 20px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px dashed var(--border-default);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
   color: var(--text-muted);
   text-align: center;
   line-height: 1.65;
@@ -644,17 +622,15 @@
   margin-top: 24px;
   margin-bottom: 10px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .cabinet-credentials-card {
   padding: 18px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-credentials-grid {
@@ -664,18 +640,16 @@
 
 .cabinet-credentials-field {
   padding: 16px;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(10, 16, 29, 0.52);
+  background: var(--surface);
 }
 
 .cabinet-credentials-label {
   display: block;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .cabinet-credentials-value {
@@ -725,12 +699,12 @@
 }
 
 .cabinet-invite-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   border-radius: 999px;
 }
 
 .cabinet-invite-list::-webkit-scrollbar-thumb {
-  background: rgba(120, 151, 255, 0.42);
+  background: var(--accent);
   border-radius: 999px;
 }
 
@@ -740,9 +714,9 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-invite-row__left,
@@ -757,7 +731,7 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px dashed var(--border-default);
   color: var(--text-muted);
 }
@@ -798,11 +772,11 @@
 }
 
 .cabinet-project-card__preview-background {
-  background: linear-gradient(135deg, #0f1b3d 0%, #1a2450 52%, #3b1e5c 100%);
+  background: var(--surface-raised);
 }
 
 .cabinet-project-card__preview-highlight {
-  background: radial-gradient(ellipse at 30% 20%, rgba(255, 200, 120, 0.26), transparent 56%);
+  background: transparent;
 }
 
 .cabinet-project-card__preview-grid {
@@ -826,17 +800,17 @@
 }
 
 .cabinet-project-card__identifier {
-  color: rgba(247, 244, 237, 0.58);
+  color: var(--text-muted);
   font-size: 11px;
   font-family: var(--font-mono);
 }
 
 .cabinet-project-card__name {
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 24px;
-  line-height: 1.05;
-  letter-spacing: -0.05em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-project-card__meta {
@@ -844,11 +818,9 @@
   align-items: center;
   gap: 6px;
   margin-top: 10px;
-  color: rgba(247, 244, 237, 0.64);
-  font-size: 11px;
+  color: var(--text-secondary);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .cabinet-project-card__footer {
@@ -877,14 +849,14 @@
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
 }
 
 .cabinet-icon-button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-2);
   color: var(--text-primary);
 }
 
@@ -893,12 +865,12 @@
 }
 
 .cabinet-icon-button.primary:hover:not(:disabled) {
-  background: rgba(120, 151, 255, 0.14);
+  background: var(--accent-soft);
 }
 
 .cabinet-icon-button.danger:hover:not(:disabled) {
-  background: rgba(248, 113, 113, 0.12);
-  color: #fecaca;
+  background: var(--danger-soft);
+  color: var(--danger-text);
 }
 
 .cabinet-icon-button:disabled {
@@ -929,15 +901,15 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-member-project-row__name {
   color: var(--text-primary);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .cabinet-member-project-row__meta {
@@ -964,26 +936,24 @@
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-assigned-summary__range button {
   min-height: 34px;
   padding: 0 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-assigned-summary__range button.active {
-  background: rgba(120, 151, 255, 0.92);
+  background: var(--accent);
   color: var(--text-on-accent);
 }
 
@@ -996,17 +966,15 @@
 
 .cabinet-assigned-summary__stat {
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
 }
 
 .cabinet-assigned-summary__stat-label {
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-assigned-summary__stat-value {
@@ -1014,7 +982,7 @@
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 34px;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .cabinet-assigned-summary__stat-helper {
@@ -1031,11 +999,10 @@
   position: relative;
   overflow: hidden;
   height: 250px;
-  border-radius: 22px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background:
-    linear-gradient(90deg, transparent 0 70%, rgba(255, 255, 255, 0.04) 70% 100%),
-    linear-gradient(180deg, rgba(10, 16, 29, 0.72), rgba(7, 11, 21, 0.86));
+    var(--surface);
 }
 
 .cabinet-assigned-chart__plot .recharts-wrapper {
@@ -1050,7 +1017,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #fbd38d;
+  color: var(--warning-text);
   font-size: 13px;
   font-weight: 700;
   z-index: 2;
@@ -1059,25 +1026,23 @@
 .cabinet-assigned-chart__tooltip {
   min-width: 150px;
   padding: 12px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(245, 158, 11, 0.24);
-  background: rgba(10, 16, 29, 0.94);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  border-radius: 10px;
+  border: 1px solid var(--warning-border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
 
 .cabinet-assigned-chart__tooltip-label {
   color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cabinet-assigned-chart__tooltip-value {
   margin-top: 8px;
-  color: #fbd38d;
+  color: var(--warning-text);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .cabinet-empty-state {
@@ -1088,7 +1053,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 28px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .cabinet-empty-state p {
@@ -1132,11 +1097,11 @@
 }
 
 .cabinet-legend__dot.emerald {
-  background: #4ade80;
+  background: var(--success);
 }
 
 .cabinet-legend__dot.rose {
-  background: #f87171;
+  background: var(--danger);
 }
 
 .cabinet-users-table {
@@ -1158,10 +1123,8 @@
   padding: 0 4px 14px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .cabinet-users-rows {
@@ -1171,11 +1134,11 @@
 
 .cabinet-users-row {
   padding: 16px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .cabinet-users-row:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
 }
 
 .cabinet-users-cell {
@@ -1349,24 +1312,22 @@
   border: 1px solid var(--border-default);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .user-role-badge.admin {
-  background: rgba(167, 139, 250, 0.16);
-  border-color: rgba(167, 139, 250, 0.28);
-  color: #efe4ff;
+  background: var(--violet-soft-strong);
+  border-color: var(--violet-border);
+  color: var(--text-primary);
 }
 
 .user-role-badge.user {
-  background: rgba(125, 211, 252, 0.12);
-  border-color: rgba(125, 211, 252, 0.26);
-  color: #d5f4ff;
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info-text);
 }
 
 .user-cabinet-meta-chip {
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
@@ -1375,17 +1336,15 @@
   padding: 0 20px;
   border-radius: 999px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--fill-2);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
 .user-cabinet-back:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-3);
   border-color: var(--border-strong);
 }
 
@@ -1398,8 +1357,7 @@
   padding: 10px;
   border-radius: 999px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
+  background: var(--fill-2);
 }
 
 .user-cabinet-tab {
@@ -1411,31 +1369,28 @@
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
 .user-cabinet-tab:hover:not(:disabled) {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-2);
 }
 
 .user-cabinet-tab.active {
   background: var(--accent-primary-soft);
-  border-color: rgba(120, 151, 255, 0.28);
-  color: #e6ecff;
+  border-color: var(--accent-border);
+  color: var(--text-primary);
 }
 
 .user-cabinet-content {
   position: relative;
   overflow: hidden;
   padding: 34px;
-  border-radius: 36px;
+  border-radius: 12px;
   border: 1px solid var(--border-default);
   background:
-    linear-gradient(180deg, rgba(14, 21, 36, 0.92), rgba(7, 10, 18, 0.98)),
-    radial-gradient(circle at top left, rgba(120, 151, 255, 0.12), transparent 34%);
+    var(--surface);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1444,8 +1399,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at top right, rgba(241, 215, 163, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%);
+    var(--fill-2);
   pointer-events: none;
 }
 
@@ -1480,10 +1434,8 @@
 
 .user-info-label {
   color: var(--accent-gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .user-info-value {
@@ -1494,10 +1446,10 @@
 
 .user-cabinet-section-title {
   margin: 0 0 20px;
-  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .user-cabinet-password-section,
@@ -1522,8 +1474,6 @@
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .user-form-input,
@@ -1532,8 +1482,8 @@
   min-height: 52px;
   padding: 0 16px;
   border: 1px solid var(--border-default);
-  border-radius: 18px;
-  background: rgba(10, 16, 28, 0.82);
+  border-radius: 10px;
+  background: var(--surface);
   color: var(--text-primary);
   font-size: 14px;
 }
@@ -1542,7 +1492,7 @@
 .user-role-select:focus {
   outline: none;
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 4px rgba(120, 151, 255, 0.12);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .user-form-input::placeholder {
@@ -1552,7 +1502,7 @@
 .user-form-error,
 .user-form-success {
   padding: 15px 16px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -1560,13 +1510,13 @@
 .user-form-error {
   border: 1px solid var(--border-danger);
   background: var(--bg-danger-soft);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-form-success {
-  border: 1px solid rgba(74, 222, 128, 0.28);
+  border: 1px solid var(--success-border);
   background: var(--bg-success-soft);
-  color: #d7fcdc;
+  color: var(--success-text);
 }
 
 .user-form-button,
@@ -1580,31 +1530,28 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .user-form-button {
   border: 1px solid transparent;
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 34%),
-    linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-strong) 100%);
+    var(--accent-primary);
   color: var(--text-on-accent);
-  box-shadow: 0 18px 42px rgba(86, 118, 245, 0.34);
+  box-shadow: none;
 }
 
 .user-form-button:hover:not(:disabled) {
-  box-shadow: 0 24px 54px rgba(86, 118, 245, 0.42);
+  box-shadow: none;
 }
 
 .user-signout-button {
   border: 1px solid var(--border-danger);
-  background: rgba(127, 29, 29, 0.22);
-  color: #fecaca;
+  background: var(--danger-soft-strong);
+  color: var(--danger-text);
 }
 
 .user-signout-button:hover:not(:disabled) {
-  background: rgba(153, 27, 27, 0.34);
+  background: var(--danger-soft-strong);
 }
 
 .user-projects-empty {
@@ -1617,8 +1564,8 @@
   padding: 32px;
   text-align: center;
   border: 1px dashed var(--border-default);
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  background: var(--fill-1);
   color: var(--text-muted);
 }
 
@@ -1642,11 +1589,10 @@
   flex-direction: column;
   gap: 18px;
   padding: 24px;
-  border-radius: 28px;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
-    rgba(255, 255, 255, 0.025);
+    var(--fill-2);
   transition:
     border-color var(--transition-fast),
     box-shadow var(--transition-fast),
@@ -1654,7 +1600,7 @@
 }
 
 .user-project-card:hover {
-  border-color: rgba(120, 151, 255, 0.22);
+  border-color: var(--accent-border);
   box-shadow: var(--shadow-sm);
   transform: translateY(-1px);
 }
@@ -1670,8 +1616,8 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.05em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .user-project-status {
@@ -1680,28 +1626,26 @@
   min-height: 36px;
   padding: 0 14px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .user-project-status-development {
-  background: rgba(74, 222, 128, 0.12);
-  border: 1px solid rgba(74, 222, 128, 0.24);
-  color: #d7fcdc;
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .user-project-status-qa {
-  background: rgba(125, 211, 252, 0.12);
-  border: 1px solid rgba(125, 211, 252, 0.26);
-  color: #d5f4ff;
+  background: var(--info-soft);
+  border: 1px solid var(--info-border);
+  color: var(--info-text);
 }
 
 .user-project-status-production {
-  background: rgba(167, 139, 250, 0.14);
-  border: 1px solid rgba(167, 139, 250, 0.26);
-  color: #efe4ff;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  color: var(--text-primary);
 }
 
 .user-project-info {
@@ -1734,20 +1678,18 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .user-project-orientation.landscape {
-  background: rgba(74, 222, 128, 0.12);
-  color: #d7fcdc;
+  background: var(--success-soft);
+  color: var(--success-text);
 }
 
 .user-project-orientation.portrait {
-  background: rgba(167, 139, 250, 0.14);
-  color: #efe4ff;
+  background: var(--violet-soft);
+  color: var(--text-primary);
 }
 
 .user-project-date {
@@ -1773,33 +1715,31 @@
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .user-project-action-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-3);
   border-color: var(--border-strong);
 }
 
 .user-project-action-preview,
 .user-project-action-export,
 .user-project-action-edit {
-  color: #e6ecff;
+  color: var(--text-primary);
 }
 
 .user-project-action-delete {
-  background: rgba(127, 29, 29, 0.18);
+  background: var(--danger-soft-strong);
   border-color: var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-project-action-delete:hover:not(:disabled) {
-  background: rgba(153, 27, 27, 0.3);
+  background: var(--danger-soft-strong);
 }
 
 .user-loading {
@@ -1811,11 +1751,10 @@
 .user-users-table {
   width: 100%;
   overflow-x: auto;
-  border-radius: 32px;
+  border-radius: 12px;
   border: 1px solid var(--border-default);
   background:
-    linear-gradient(180deg, rgba(14, 21, 36, 0.76), rgba(7, 10, 18, 0.92)),
-    rgba(255, 255, 255, 0.02);
+    var(--surface);
 }
 
 .user-users-header,
@@ -1838,15 +1777,13 @@
   padding: 18px 20px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-subtle);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .user-users-row {
   padding: 18px 20px;
-  border-bottom: 1px solid rgba(197, 205, 229, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .user-users-row:last-child {
@@ -1854,7 +1791,7 @@
 }
 
 .user-users-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--fill-2);
 }
 
 .user-users-col {
@@ -1879,22 +1816,20 @@
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .user-banned-badge {
-  background: rgba(127, 29, 29, 0.22);
+  background: var(--danger-soft-strong);
   border: 1px solid var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-active-badge {
-  background: rgba(74, 222, 128, 0.12);
-  border: 1px solid rgba(74, 222, 128, 0.24);
-  color: #d7fcdc;
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .user-edit-role-btn,
@@ -1903,32 +1838,30 @@
   min-height: 38px;
   padding: 0 14px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   color: var(--text-secondary);
 }
 
 .user-edit-role-btn:hover:not(:disabled),
 .user-ban-btn:hover:not(:disabled),
 .user-unban-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-3);
   border-color: var(--border-strong);
 }
 
 .user-ban-btn {
-  background: rgba(127, 29, 29, 0.18);
+  background: var(--danger-soft-strong);
   border-color: var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-unban-btn {
-  background: rgba(74, 222, 128, 0.12);
-  border-color: rgba(74, 222, 128, 0.24);
-  color: #d7fcdc;
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
 @media (max-width: 980px) {
@@ -1944,7 +1877,7 @@
 @media (max-width: 720px) {
   .user-cabinet-content {
     padding: 24px;
-    border-radius: 28px;
+    border-radius: 12px;
   }
 
   .user-info-item {
@@ -2004,19 +1937,19 @@
 }
 
 .user-role-badge.admin {
-  background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(192, 132, 252, 0.28);
-  color: #e9d5ff;
+  background: var(--violet-soft-strong);
+  border: 1px solid var(--violet-border);
+  color: var(--violet-text);
 }
 
 .user-role-badge.user {
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.24);
-  color: #dbeafe;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
 }
 
 .user-cabinet-meta-chip {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   border: 1px solid var(--border-default);
   color: var(--text-secondary);
 }
@@ -2024,9 +1957,9 @@
 .user-cabinet-back {
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill-2);
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 700;
@@ -2034,7 +1967,7 @@
 }
 
 .user-cabinet-back:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--fill-3);
   border-color: var(--border-strong);
 }
 
@@ -2044,15 +1977,15 @@
   gap: 10px;
   padding: 10px;
   margin-bottom: 22px;
-  border-radius: 18px;
+  border-radius: 10px;
   border: 1px solid var(--border-default);
-  background: rgba(11, 19, 35, 0.74);
+  background: var(--surface);
 }
 
 .user-cabinet-tab {
   min-height: 42px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
@@ -2063,13 +1996,13 @@
 
 .user-cabinet-tab:hover:not(:disabled) {
   color: var(--text-primary);
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--fill-3);
 }
 
 .user-cabinet-tab.active {
   background: var(--accent-primary-soft);
-  border-color: rgba(96, 165, 250, 0.2);
-  color: #dbeafe;
+  border-color: var(--accent-border);
+  color: var(--accent-text);
 }
 
 .user-cabinet-content {
@@ -2103,7 +2036,7 @@
   gap: 16px;
   align-items: center;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .user-info-item:last-child {
@@ -2114,8 +2047,6 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .user-info-value {
@@ -2160,7 +2091,7 @@
   padding: 0 14px;
   background: var(--bg-control);
   border: 1px solid var(--border-default);
-  border-radius: 14px;
+  border-radius: 8px;
   color: var(--text-primary);
   font-size: 14px;
 }
@@ -2169,7 +2100,7 @@
 .user-role-select:focus {
   outline: none;
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.12);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .user-form-input::placeholder {
@@ -2179,7 +2110,7 @@
 .user-form-error,
 .user-form-success {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: 8px;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -2187,20 +2118,20 @@
 .user-form-error {
   background: var(--bg-danger-soft);
   border: 1px solid var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-form-success {
   background: var(--bg-success-soft);
-  border: 1px solid rgba(74, 222, 128, 0.28);
-  color: #bbf7d0;
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .user-form-button,
 .user-signout-button {
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 14px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
 }
@@ -2208,19 +2139,19 @@
 .user-form-button {
   align-self: flex-start;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-strong) 100%);
+  background: var(--accent-primary);
   color: var(--text-on-accent);
-  box-shadow: 0 14px 28px rgba(59, 107, 255, 0.24);
+  box-shadow: none;
 }
 
 .user-signout-button {
   border: 1px solid var(--border-danger);
-  background: rgba(127, 29, 29, 0.2);
-  color: #fecaca;
+  background: var(--danger-soft-strong);
+  color: var(--danger-text);
 }
 
 .user-signout-button:hover:not(:disabled) {
-  background: rgba(153, 27, 27, 0.32);
+  background: var(--danger-soft-strong);
 }
 
 .user-projects-empty {
@@ -2233,8 +2164,8 @@
   padding: 32px;
   text-align: center;
   border: 1px dashed var(--border-default);
-  border-radius: 22px;
-  background: rgba(8, 14, 27, 0.44);
+  border-radius: 10px;
+  background: var(--fill-3);
   color: var(--text-muted);
 }
 
@@ -2257,14 +2188,14 @@
   flex-direction: column;
   gap: 16px;
   padding: 22px;
-  border-radius: 22px;
+  border-radius: 10px;
   border: 1px solid var(--border-default);
-  background: rgba(8, 14, 27, 0.72);
+  background: var(--surface);
   transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .user-project-card:hover {
-  border-color: rgba(96, 165, 250, 0.32);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -2289,28 +2220,26 @@
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .user-project-status-development {
-  background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(74, 222, 128, 0.24);
-  color: #bbf7d0;
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .user-project-status-qa {
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.24);
-  color: #dbeafe;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
 }
 
 .user-project-status-production {
-  background: rgba(168, 85, 247, 0.14);
-  border: 1px solid rgba(192, 132, 252, 0.26);
-  color: #e9d5ff;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  color: var(--violet-text);
 }
 
 .user-project-info {
@@ -2343,13 +2272,13 @@
 }
 
 .user-project-orientation.landscape {
-  background: rgba(34, 197, 94, 0.14);
-  color: #bbf7d0;
+  background: var(--success-soft);
+  color: var(--success-text);
 }
 
 .user-project-orientation.portrait {
-  background: rgba(168, 85, 247, 0.14);
-  color: #e9d5ff;
+  background: var(--violet-soft);
+  color: var(--violet-text);
 }
 
 .user-project-date {
@@ -2367,37 +2296,37 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .user-project-action-btn {
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 700;
 }
 
 .user-project-action-btn:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--fill-3);
   border-color: var(--border-strong);
 }
 
 .user-project-action-edit {
-  color: #dbeafe;
+  color: var(--accent-text);
 }
 
 .user-project-action-delete {
-  background: rgba(127, 29, 29, 0.16);
+  background: var(--danger-soft-strong);
   border-color: var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-project-action-delete:hover:not(:disabled) {
-  background: rgba(153, 27, 27, 0.3);
+  background: var(--danger-soft-strong);
 }
 
 .user-loading {
@@ -2410,8 +2339,8 @@
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--border-default);
-  border-radius: 22px;
-  background: rgba(8, 14, 27, 0.58);
+  border-radius: 10px;
+  background: var(--surface);
 }
 
 .user-users-header,
@@ -2427,15 +2356,13 @@
   padding: 14px 18px;
   border-bottom: 1px solid var(--border-default);
   color: var(--text-subtle);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .user-users-row {
   padding: 18px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .user-users-row:last-child {
@@ -2443,7 +2370,7 @@
 }
 
 .user-users-row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--fill-1);
 }
 
 .user-users-col {
@@ -2467,22 +2394,20 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .user-banned-badge {
-  background: rgba(127, 29, 29, 0.2);
+  background: var(--danger-soft-strong);
   border: 1px solid var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-active-badge {
-  background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(74, 222, 128, 0.24);
-  color: #bbf7d0;
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .user-edit-role-btn,
@@ -2490,28 +2415,28 @@
 .user-unban-btn {
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 700;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill-1);
   color: var(--text-secondary);
 }
 
 .user-edit-role-btn:hover:not(:disabled) {
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--fill-3);
 }
 
 .user-ban-btn {
-  background: rgba(127, 29, 29, 0.18);
+  background: var(--danger-soft-strong);
   border-color: var(--border-danger);
-  color: #fecaca;
+  color: var(--danger-text);
 }
 
 .user-unban-btn {
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(74, 222, 128, 0.24);
-  color: #bbf7d0;
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
 @media (max-width: 920px) {

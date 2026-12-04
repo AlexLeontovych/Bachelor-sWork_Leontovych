@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight,
+  BarChart3,
   ChevronDown,
   Contact,
   Copy,
@@ -11,6 +12,7 @@ import {
   FolderKanban,
   Hammer,
   Image as ImageIcon,
+  Megaphone,
   Monitor,
   MonitorSmartphone,
   Plus,
@@ -42,19 +44,71 @@ import {
 } from '../../shared/utils/projectWorkflow'
 import { getCurrentWorkspaceProfile, getWorkspaceMembers } from '../../../services/workspaceService'
 import ProjectImportModal from '../ProjectImportModal/ProjectImportModal'
-import MetricCard from '../../shared/ui/MetricCard'
 import PageHeader from '../../shared/ui/PageHeader'
 import SiteFooter from '../../shared/ui/SiteFooter'
 import StatusChip from '../../shared/ui/StatusChip'
 import WorkspaceSwitcher from '../../shared/ui/WorkspaceSwitcher'
 import './ProjectsList.css'
 
+
+// Поле перейменування проєкту. Текст зберігається локально, а в базу йде один
+// запит — після Enter або втрати фокуса. Раніше запит ішов на кожне натискання
+// клавіші (знахідка аудиту M-14). Порожня назва не зберігається, Escape скасовує.
+const InlineProjectNameInput = ({ initialName, onCommit, onClose }) => {
+  const [draftName, setDraftName] = useState(initialName || '')
+  const isClosedRef = useRef(false)
+
+  const close = (shouldCommit) => {
+    if (isClosedRef.current) {
+      return
+    }
+
+    isClosedRef.current = true
+    const nextName = draftName.trim()
+
+    if (shouldCommit && nextName && nextName !== initialName) {
+      onCommit(nextName)
+    }
+
+    onClose()
+  }
+
+  return (
+    <input
+      type="text"
+      className="projects-inline-input"
+      value={draftName}
+      onChange={(event) => setDraftName(event.target.value)}
+      onBlur={() => close(true)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          close(true)
+        } else if (event.key === 'Escape') {
+          close(false)
+        }
+      }}
+      autoFocus
+    />
+  )
+}
+
 const STAGE_FILTER_OPTIONS = [
-  { id: 'all', label: 'All stages' },
-  { id: 'development', label: 'Development' },
-  { id: 'qa', label: 'QA' },
-  { id: 'production', label: 'Production' }
+  { id: 'all', label: 'All', statKey: 'total' },
+  { id: 'development', label: 'Development', statKey: 'development' },
+  { id: 'qa', label: 'QA review', statKey: 'qa' },
+  { id: 'production', label: 'Production', statKey: 'production' }
 ]
+
+const PROJECT_THUMB_TINTS = ['#2f5bff', '#0f9d8a', '#e5484d', '#f08c00', '#0ea5e9', '#17a34a', '#7c5cfc', '#475569']
+
+const getProjectThumbTint = (projectId) => {
+  const key = String(projectId ?? '')
+  let hash = 0
+  for (let index = 0; index < key.length; index += 1) {
+    hash = (hash * 31 + key.charCodeAt(index)) >>> 0
+  }
+  return PROJECT_THUMB_TINTS[hash % PROJECT_THUMB_TINTS.length]
+}
 
 const ORIENTATION_FILTER_OPTIONS = [
   { value: 'all', label: 'All orientations' },
@@ -196,6 +250,8 @@ const ProjectsList = ({
   onDeleteProject,
   onSignOut,
   onOpenCabinet,
+  onOpenCampaigns,
+  onOpenAnalytics,
   onOpenWorkspaceAccess,
   onCreateTeamWorkspace,
   onOpenWorkspaceJoin,
@@ -848,48 +904,66 @@ const ProjectsList = ({
               </div>
             </div>
 
-            <div className="projects-hero-copy">
-              <div className="projects-hero-eyebrow">Operations / Portfolio</div>
-              <h1 className="projects-hero-title text-gradient-cool">Creative projects</h1>
-              <p className="projects-hero-description">
-                Everything your workspace is currently producing. Move work through stages, reassign developers and QA,
-                and ship finished creatives.
-              </p>
+            <div className="projects-hero-heading">
+              <div className="projects-hero-copy">
+                <h1 className="projects-hero-title">Projects</h1>
+                <p className="projects-hero-description">
+                  {projects.length} {projects.length === 1 ? 'creative' : 'creatives'}
+                  {activeWorkspace?.workspaceName ? ` in ${activeWorkspace.workspaceName}` : ''}
+                </p>
+              </div>
+
+              {(canLaunchNewCreative || onOpenCampaigns || onOpenAnalytics) && (
+                <div className="projects-hero-actions">
+                  {onOpenCampaigns && (
+                    <button
+                      type="button"
+                      className="projects-hero-action"
+                      onClick={onOpenCampaigns}
+                      title="Audience segments, briefs and personalised copy"
+                    >
+                      <Megaphone size={15} />
+                      Campaigns
+                    </button>
+                  )}
+                  {onOpenAnalytics && (
+                    <button
+                      type="button"
+                      className="projects-hero-action"
+                      onClick={onOpenAnalytics}
+                      title="AI usage, copy quality and experiment results"
+                    >
+                      <BarChart3 size={15} />
+                      Analytics
+                    </button>
+                  )}
+                  {canLaunchNewCreative && (
+                    <>
+                      <button
+                        type="button"
+                        className="projects-hero-action projects-toolbar-import-creative"
+                        onClick={() => setIsImportModalOpen(true)}
+                        title="Import a previously exported HTML creative"
+                      >
+                        <FileText size={15} />
+                        Import HTML
+                      </button>
+                      <button
+                        type="button"
+                        className="projects-hero-action projects-hero-action-primary"
+                        onClick={onNewProject}
+                      >
+                        <Plus size={16} />
+                        New creative
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </section>
 
-          <section className="projects-dashboard-stats">
-            <MetricCard
-              label="Total projects"
-              value={projectStats.total}
-              hint="Across all visible projects."
-              icon={FolderKanban}
-              tone="blue"
-            />
-            <MetricCard
-              label="In development"
-              value={projectStats.development}
-              hint="Actively being built."
-              icon={Hammer}
-              tone="violet"
-            />
-            <MetricCard
-              label="QA review"
-              value={projectStats.qa}
-              hint="Awaiting sign-off."
-              icon={ShieldCheck}
-              tone="gold"
-            />
-            <MetricCard
-              label="Production"
-              value={projectStats.production}
-              hint="Released live."
-              icon={Rocket}
-              tone="emerald"
-            />
-          </section>
-
-          <section ref={boardRef} className="glass-panel projects-board">
+          <section ref={boardRef} className="projects-board">
             <div className="projects-toolbar">
               <div className="projects-toolbar-search">
                 <Search size={15} />
@@ -901,15 +975,18 @@ const ProjectsList = ({
                 />
               </div>
 
-              <div className="projects-stage-pills">
+              <div className="projects-stage-pills" role="group" aria-label="Filter by stage">
                 {STAGE_FILTER_OPTIONS.map((option) => (
                   <button
                     key={option.id}
                     type="button"
-                    className={`projects-stage-pill ${stageFilter === option.id ? 'active' : ''}`}
+                    className={`projects-stage-pill projects-stage-pill--${option.id} ${stageFilter === option.id ? 'active' : ''}`}
                     onClick={() => setStageFilter(option.id)}
+                    aria-pressed={stageFilter === option.id}
                   >
+                    {option.id !== 'all' && <span className="projects-stage-pill__dot" aria-hidden="true" />}
                     {option.label}
+                    <span className="projects-stage-pill__count">{projectStats[option.statKey] ?? 0}</span>
                   </button>
                 ))}
               </div>
@@ -937,27 +1014,6 @@ const ProjectsList = ({
                   icon={Contact}
                 />
               </div>
-
-              {canLaunchNewCreative && (
-                <>
-                  <button
-                    type="button"
-                    className="projects-hero-action projects-hero-action-primary projects-toolbar-new-creative glow-blue"
-                    onClick={onNewProject}
-                  >
-                    + New creative
-                  </button>
-                  <button
-                    type="button"
-                    className="projects-hero-action projects-toolbar-import-creative"
-                    onClick={() => setIsImportModalOpen(true)}
-                    title="Import a previously exported HTML creative"
-                  >
-                    <FileText size={15} />
-                    Import HTML
-                  </button>
-                </>
-              )}
 
               <div className="projects-toolbar-summary">
                 <span>{sortedProjects.length}</span> of <span>{projects.length}</span> results
@@ -990,7 +1046,7 @@ const ProjectsList = ({
                 </div>
               ) : (
                 <div className="projects-table-rows">
-                  {paginatedProjects.map((project) => {
+                  {paginatedProjects.map((project, rowIndex) => {
                     const canEdit = canManageProject(project, userProfile)
                     const canDelete = canDeleteProject(project, userProfile)
                     const editTitle = getProjectAccessMessage(project, userProfile, 'edit')
@@ -1040,28 +1096,28 @@ const ProjectsList = ({
                     ]
 
                     return (
-                      <div key={String(project.id)} className="projects-table projects-table--row">
+                      <div
+                        key={String(project.id)}
+                        className="projects-table projects-table--row"
+                        style={{ animationDelay: `${Math.min(rowIndex, 12) * 40}ms` }}
+                      >
                         <div className="projects-project-cell">
-                          <div className="projects-project-icon">
-                            {projectOrientation === 'portrait'
-                              ? <Smartphone size={16} />
-                              : <Monitor size={16} />}
-                          </div>
+                          <span className="projects-project-thumb-slot" aria-hidden="true">
+                            <span
+                              className={`projects-project-thumb projects-project-thumb--${projectOrientation === 'portrait' ? 'portrait' : 'landscape'}`}
+                              style={{ background: getProjectThumbTint(project.id) }}
+                            >
+                              <i />
+                              <i />
+                            </span>
+                          </span>
 
                           <div className="projects-project-copy">
                             {editingProjectId === project.id && canEdit ? (
-                              <input
-                                type="text"
-                                className="projects-inline-input"
-                                value={project.name}
-                                onChange={(event) => onUpdateProject(project.id, 'name', event.target.value)}
-                                onBlur={() => onSetEditingId(null)}
-                                onKeyDown={(event) => {
-                                  if (event.key === 'Enter') {
-                                    onSetEditingId(null)
-                                  }
-                                }}
-                                autoFocus
+                              <InlineProjectNameInput
+                                initialName={project.name}
+                                onCommit={(nextName) => onUpdateProject(project.id, 'name', nextName)}
+                                onClose={() => onSetEditingId(null)}
                               />
                             ) : (
                               <button

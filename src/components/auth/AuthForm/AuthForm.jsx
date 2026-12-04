@@ -1,37 +1,9 @@
 import { useState } from 'react'
-import {
-  ArrowRight,
-  Eye,
-  EyeOff,
-  GitBranch,
-  Layers3,
-  Lock,
-  Mail,
-  Shield,
-  Sparkles,
-  User
-} from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react'
 import { signIn, signUp } from '../../../services/authService'
 import Logo from '../../shared/ui/Logo'
+import ThemeToggle from '../../shared/ui/ThemeToggle'
 import './AuthForm.css'
-
-const AUTH_HIGHLIGHTS = [
-  {
-    label: 'Activation',
-    value: 'Spin up a solo workspace or join a paid corporate workspace in seconds with licensed access.',
-    icon: Sparkles
-  },
-  {
-    label: 'Workflow',
-    value: 'Move creatives through Development, QA, Production, and Archive with confidence.',
-    icon: GitBranch
-  },
-  {
-    label: 'Access Control',
-    value: 'Owner, admin, member, and guest roles with granular operational permissions.',
-    icon: Shield
-  }
-]
 
 const AuthForm = ({ onAuthSuccess, onGuestLogin }) => {
   const [isLogin, setIsLogin] = useState(true)
@@ -39,7 +11,6 @@ const AuthForm = ({ onAuthSuccess, onGuestLogin }) => {
   const [password, setPassword] = useState('')
   const [fullName, setFullName] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [rememberDevice, setRememberDevice] = useState(true)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
@@ -48,17 +19,6 @@ const AuthForm = ({ onAuthSuccess, onGuestLogin }) => {
     setIsLogin(nextIsLogin)
     setError('')
     setMessage('')
-  }
-
-  const handleSurfacePointerMove = (event) => {
-    const bounds = event.currentTarget.getBoundingClientRect()
-    event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
-    event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
-    event.currentTarget.style.setProperty('--pointer-opacity', '1')
-  }
-
-  const handleSurfacePointerLeave = (event) => {
-    event.currentTarget.style.setProperty('--pointer-opacity', '0')
   }
 
   const handleSubmit = async (event) => {
@@ -143,201 +103,146 @@ const AuthForm = ({ onAuthSuccess, onGuestLogin }) => {
 
   return (
     <div className="auth-container">
-      <div className="auth-ambient auth-ambient-left" aria-hidden="true" />
-      <div className="auth-ambient auth-ambient-right" aria-hidden="true" />
-      <div className="auth-layout">
-        <section
-          className="auth-brand-panel"
-          onMouseMove={handleSurfacePointerMove}
-          onMouseLeave={handleSurfacePointerLeave}
-        >
-          <div className="auth-brand-top">
-            <div className="auth-brand-lockup">
-              <Logo size="sm" />
-            </div>
-          </div>
+      <section className="auth-brand-panel">
+        <Logo size="md" inverted />
 
-          <div className="auth-brand-content">
-            <span className="auth-brand-eyebrow">Creative operations, live</span>
-            <h1 className="auth-brand-title">The control room for visual creative production.</h1>
-            <p className="auth-brand-copy">
-              Activate a workspace, build creatives on a live stage, route them through a structured
-              review flow, and ship finished work - all in one precise, premium environment.
+        <svg
+          className="auth-illustration"
+          viewBox="0 0 440 300"
+          role="img"
+          aria-label="A banner being animated on a timeline"
+        >
+          <rect className="auth-il-frame" x="40" y="20" width="360" height="200" rx="10" />
+          <rect className="auth-il-photo" x="232" y="48" width="140" height="144" rx="8" />
+          <rect className="auth-il-head" x="68" y="72" width="132" height="18" rx="4" />
+          <rect className="auth-il-sub" x="68" y="102" width="96" height="10" rx="4" />
+          <rect className="auth-il-cta" x="68" y="140" width="88" height="32" rx="6" />
+          <rect className="auth-il-track" x="40" y="244" width="360" height="6" rx="3" />
+          <rect className="auth-il-track" x="40" y="260" width="360" height="6" rx="3" />
+          <rect className="auth-il-track" x="40" y="276" width="360" height="6" rx="3" />
+          <rect className="auth-il-bar" x="40" y="244" width="90" height="6" rx="3" />
+          <rect className="auth-il-bar" x="108" y="260" width="122" height="6" rx="3" />
+          <rect className="auth-il-bar" x="238" y="276" width="90" height="6" rx="3" />
+          <g className="auth-il-playhead">
+            <line x1="40" y1="236" x2="40" y2="290" />
+            <circle cx="40" cy="236" r="4" />
+          </g>
+        </svg>
+
+        <div className="auth-brand-content">
+          <h2 className="auth-brand-title">Animated ad creatives, from first draft to production.</h2>
+          <p className="auth-brand-copy">Layers, a visual timeline and a review workflow in one editor.</p>
+        </div>
+      </section>
+
+      <section className="auth-stage-panel">
+        <ThemeToggle className="auth-theme-toggle" />
+
+        <main className="auth-panel-card">
+          <div className="auth-panel-top">
+            <h1 className="auth-title">{isLogin ? 'Sign in' : 'Create account'}</h1>
+            <p className="auth-subtitle">
+              {isLogin
+                ? 'Use the account your team lead invited.'
+                : 'One account works for a solo or a team workspace.'}
             </p>
-
-            <div className="auth-highlight-grid">
-              {AUTH_HIGHLIGHTS.map((item, index) => {
-                const Icon = item.icon
-
-                return (
-                  <article
-                    key={item.label}
-                    className="auth-highlight-card"
-                    style={{ '--card-index': index }}
-                    onMouseMove={handleSurfacePointerMove}
-                    onMouseLeave={handleSurfacePointerLeave}
-                  >
-                    <div className="auth-highlight-icon">
-                      <Icon size={14} />
-                    </div>
-                    <div className="auth-highlight-label">{item.label}</div>
-                    <div className="auth-highlight-value">{item.value}</div>
-                  </article>
-                )
-              })}
-            </div>
           </div>
 
-          <div className="auth-brand-footer">
-            <span>version 0.3 BETA</span>
-            <span>Trusted by 1200+ creative teams</span>
-          </div>
-        </section>
-
-        <section
-          className="auth-stage-panel"
-          onMouseMove={handleSurfacePointerMove}
-          onMouseLeave={handleSurfacePointerLeave}
-        >
-          <div
-            className="auth-panel-card"
-            onMouseMove={handleSurfacePointerMove}
-            onMouseLeave={handleSurfacePointerLeave}
-          >
-            <div className="auth-panel-top">
-              <div>
-                <span className="auth-panel-eyebrow">Enter the studio</span>
-                <h2 className="auth-title">{isLogin ? 'Welcome back' : 'Create account'}</h2>
-              </div>
-              <div className="auth-panel-orb" aria-hidden="true">
-                <Layers3 size={16} />
-              </div>
-            </div>
-
-            <div className="auth-mode-switch" role="tablist" aria-label="Authentication mode">
-              <button
-                type="button"
-                className={`auth-mode-button ${isLogin ? 'active' : ''}`}
-                onClick={() => handleModeChange(true)}
-                disabled={loading}
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                className={`auth-mode-button ${!isLogin ? 'active' : ''}`}
-                onClick={() => handleModeChange(false)}
-                disabled={loading}
-              >
-                Create account
-              </button>
-            </div>
-
-            <form className="auth-form" onSubmit={handleSubmit}>
-              {!isLogin && (
-                <div className="auth-form-group">
-                  <label htmlFor="fullName" className="auth-label">
-                    Full name
-                  </label>
-                  <div className="auth-input-shell">
-                    <User className="auth-input-icon" size={14} />
-                    <input
-                      id="fullName"
-                      type="text"
-                      className="auth-input"
-                      value={fullName}
-                      onChange={(event) => setFullName(event.target.value)}
-                      placeholder="Aurora Vance"
-                      disabled={loading}
-                      required={!isLogin}
-                    />
-                  </div>
-                </div>
-              )}
-
+          <form className="auth-form" onSubmit={handleSubmit}>
+            {!isLogin && (
               <div className="auth-form-group">
-                <label htmlFor="email" className="auth-label">
-                  Email
+                <label htmlFor="fullName" className="auth-label">
+                  Full name
                 </label>
                 <div className="auth-input-shell">
-                  <Mail className="auth-input-icon" size={14} />
+                  <User className="auth-input-icon" size={16} />
                   <input
-                    id="email"
-                    type="email"
+                    id="fullName"
+                    type="text"
                     className="auth-input"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    placeholder="you@studio.co"
-                    required
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                    autoComplete="name"
                     disabled={loading}
+                    required={!isLogin}
                   />
                 </div>
               </div>
+            )}
 
-              <div className="auth-form-group">
-                <label htmlFor="password" className="auth-label">
-                  Password
-                </label>
-                <div className="auth-input-shell auth-input-shell-password">
-                  <Lock className="auth-input-icon" size={14} />
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    className="auth-input"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    placeholder="************"
-                    required
-                    minLength={6}
-                    disabled={loading}
-                  />
-                  <button
-                    type="button"
-                    className="auth-password-toggle"
-                    onClick={() => setShowPassword((currentValue) => !currentValue)}
-                    disabled={loading}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    title={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                  </button>
-                </div>
+            <div className="auth-form-group">
+              <label htmlFor="email" className="auth-label">
+                Email
+              </label>
+              <div className="auth-input-shell">
+                <Mail className="auth-input-icon" size={16} />
+                <input
+                  id="email"
+                  type="email"
+                  className="auth-input"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="name@company.com"
+                  autoComplete="email"
+                  required
+                  disabled={loading}
+                />
               </div>
-
-              {isLogin && (
-                <div className="auth-meta-row">
-                  <label className="auth-checkbox">
-                    <input
-                      type="checkbox"
-                      checked={rememberDevice}
-                      onChange={() => setRememberDevice((currentValue) => !currentValue)}
-                      disabled={loading}
-                    />
-                    <span>Remember this device</span>
-                  </label>
-                  <span className="auth-meta-link">Forgot password</span>
-                </div>
-              )}
-
-              {error && <div className="auth-error">{error}</div>}
-              {message && <div className="auth-message">{message}</div>}
-
-              <button type="submit" className="auth-button" disabled={loading}>
-                <span>
-                  {loading
-                    ? 'Please wait...'
-                    : isLogin
-                      ? 'Sign in to workspace'
-                      : 'Create my account'}
-                </span>
-                {!loading && <ArrowRight size={14} />}
-              </button>
-            </form>
-
-            <div className="auth-guest-divider">
-              <span>OR</span>
             </div>
 
+            <div className="auth-form-group">
+              <label htmlFor="password" className="auth-label">
+                Password
+              </label>
+              <div className="auth-input-shell auth-input-shell-password">
+                <Lock className="auth-input-icon" size={16} />
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="auth-input"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  required
+                  minLength={6}
+                  disabled={loading}
+                />
+                <button
+                  type="button"
+                  className="auth-password-toggle"
+                  onClick={() => setShowPassword((currentValue) => !currentValue)}
+                  disabled={loading}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+              {!isLogin && <span className="auth-hint">At least 6 characters.</span>}
+            </div>
+
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
+            {message && (
+              <div className="auth-message" role="status">
+                {message}
+              </div>
+            )}
+
+            <button type="submit" className="auth-button" disabled={loading}>
+              <span>{loading ? 'Please wait...' : isLogin ? 'Sign in' : 'Create account'}</span>
+              {!loading && <ArrowRight size={16} />}
+            </button>
+          </form>
+
+          <div className="auth-guest-divider">
+            <span>or</span>
+          </div>
+
+          <div className="auth-guest-block">
             <button
               type="button"
               className="auth-guest-button"
@@ -348,23 +253,26 @@ const AuthForm = ({ onAuthSuccess, onGuestLogin }) => {
               }}
               disabled={loading}
             >
-              <Eye size={14} />
-              Continue as guest (read-only)
+              Continue as guest
             </button>
-
-            <div className="auth-trust-line">
-              <span className="auth-trust-dot" />
-              <span>SOC2 Type II</span>
-              <span className="auth-trust-separator">/</span>
-              <span>End-to-end encrypted</span>
-              <span className="auth-trust-separator">/</span>
-              <span>GDPR aligned</span>
-            </div>
+            <p className="auth-guest-note">Read-only access to published creatives.</p>
           </div>
 
-          <p className="auth-terms-copy">By continuing you agree to the Terms and Privacy.</p>
-        </section>
-      </div>
+          <p className="auth-switch">
+            {isLogin ? 'No account yet?' : 'Already have an account?'}{' '}
+            <button
+              type="button"
+              className="auth-switch-button"
+              onClick={() => handleModeChange(!isLogin)}
+              disabled={loading}
+            >
+              {isLogin ? 'Create one' : 'Sign in'}
+            </button>
+          </p>
+        </main>
+
+        <p className="auth-version">Version 0.3 beta</p>
+      </section>
     </div>
   )
 }

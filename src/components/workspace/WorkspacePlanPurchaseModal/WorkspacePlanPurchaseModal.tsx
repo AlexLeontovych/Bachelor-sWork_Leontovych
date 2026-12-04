@@ -176,7 +176,7 @@ const WorkspacePlanPurchaseModal = ({
                     </>
                   )}
                 </button>
-                {!isOwned && (
+                {!isOwned && import.meta.env.DEV && (
                   <button
                     type="button"
                     className="workspace-plan-purchase-card__test-button"

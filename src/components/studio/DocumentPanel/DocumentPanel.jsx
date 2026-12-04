@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Brush, Clock3, Eye, EyeOff, Image as ImageIcon, Lock, LockOpen, Sparkles, Trash2, Type } from 'lucide-react'
+import { Brush, Clock3, Eye, EyeOff, Image as ImageIcon, LayoutTemplate, Lock, LockOpen, Sparkles, Trash2, Type, Wand2 } from 'lucide-react'
 import { CANVAS_DIMENSIONS } from '../../shared/utils/constants'
 import { formatFileSize } from '../../shared/utils/helpers'
 import './DocumentPanel.css'
@@ -9,6 +9,8 @@ const DocumentPanel = ({
   onShowJSEditor,
   onShowTimelineEditor,
   onShowCSSEditor,
+  onShowAiCopy,
+  onShowAiScene,
   selectedImageId,
   sceneBackground,
   sceneBorderStyle,
@@ -290,6 +292,30 @@ const DocumentPanel = ({
             </div>
 
             <div className="document-shortcuts">
+              {onShowAiScene && (
+                <button type="button" className="document-shortcut-card document-shortcut-card--ai" onClick={onShowAiScene}>
+                  <span className="document-shortcut-icon">
+                    <LayoutTemplate size={16} />
+                  </span>
+                  <span className="document-shortcut-copy">
+                    <strong>AI scene</strong>
+                    <small>Layout, photos and animation from a description</small>
+                  </span>
+                </button>
+              )}
+
+              {onShowAiCopy && (
+                <button type="button" className="document-shortcut-card document-shortcut-card--ai" onClick={onShowAiCopy}>
+                  <span className="document-shortcut-icon">
+                    <Wand2 size={16} />
+                  </span>
+                  <span className="document-shortcut-copy">
+                    <strong>AI copy</strong>
+                    <small>Headline, text and CTA from a brief</small>
+                  </span>
+                </button>
+              )}
+
               <button type="button" className="document-shortcut-card" onClick={onShowTimelineEditor}>
                 <span className="document-shortcut-icon">
                   <Clock3 size={16} />

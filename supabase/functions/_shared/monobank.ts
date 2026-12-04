@@ -428,3 +428,63 @@ export const mapMonobankInvoiceStatus = (status: MonobankInvoiceStatus): Workspa
     throw error instanceof Error ? error : new Error('Unable to map the Monobank invoice status.')
   }
 }
+
+/**
+ * Loads the current state of an invoice straight from Monobank.
+ * Used to confirm a webhook: the status comes from the bank itself, not from the request body.
+ *
+ * @param {{ token: string; invoiceId: string; baseUrl?: string }} input
+ * @returns {Promise<{ status: MonobankInvoiceStatus; amountMinor: number | null; transactionId: string | null; rawResponse: Record<string, unknown> }>}
+ *
+ * @example
+ * const invoice = await requestMonobankInvoiceStatus({ token, invoiceId })
+ */
+export const requestMonobankInvoiceStatus = async ({
+  token,
+  invoiceId,
+  baseUrl
+}: {
+  token: string
+  invoiceId: string
+  baseUrl?: string
+}): Promise<{
+  status: MonobankInvoiceStatus
+  amountMinor: number | null
+  transactionId: string | null
+  rawResponse: Record<string, unknown>
+}> => {
+  try {
+    return await withRetry(async () => {
+      const response = await fetch(
+        `${getMonobankApiBaseUrl(baseUrl)}/api/merchant/invoice/status?invoiceId=${encodeURIComponent(invoiceId)}`,
+        {
+          method: 'GET',
+          headers: {
+            'X-Token': token
+          }
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error(`Monobank invoice status request failed with HTTP ${response.status}.`)
+      }
+
+      const body = (await response.json()) as Record<string, unknown>
+      const paymentInfo =
+        body.paymentInfo && typeof body.paymentInfo === 'object' ? (body.paymentInfo as Record<string, unknown>) : null
+
+      if (typeof body.status !== 'string' || body.invoiceId !== invoiceId) {
+        throw new Error('Monobank returned an unexpected invoice status response.')
+      }
+
+      return {
+        status: body.status,
+        amountMinor: typeof body.amount === 'number' ? body.amount : null,
+        transactionId: paymentInfo?.tranId !== undefined && paymentInfo?.tranId !== null ? String(paymentInfo.tranId) : null,
+        rawResponse: body
+      }
+    })
+  } catch (error) {
+    throw error instanceof Error ? error : new Error('Unable to load the Monobank invoice status.')
+  }
+}

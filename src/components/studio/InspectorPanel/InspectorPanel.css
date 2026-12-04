@@ -1,32 +1,9 @@
-.studio-inspector {
-  width: 320px;
-  min-width: 320px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 0;
-  border-right: 1px solid rgba(144, 164, 208, 0.14);
-  border-radius: 0;
-  background: rgba(12, 16, 26, 0.56);
-  backdrop-filter: blur(18px);
-  box-shadow: none;
-}
+
 
 .inspector-header {
   min-height: 64px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(144, 164, 208, 0.14);
-}
-
-.inspector-kicker {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 5px;
-  color: var(--text-subtle);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-default);
 }
 
 .inspector-layer-summary {
@@ -40,10 +17,10 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  border: 1px solid rgba(108, 158, 255, 0.22);
-  background: rgba(108, 158, 255, 0.12);
-  color: #d7e6ff;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -79,9 +56,9 @@
   align-items: center;
   justify-content: center;
   padding: 20px 16px;
-  border-radius: 14px;
-  border: 1px dashed rgba(144, 164, 208, 0.16);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px dashed var(--border-default);
+  background: var(--fill-1);
   text-align: center;
   color: var(--text-muted);
   font-size: 12px;
@@ -96,7 +73,7 @@
   margin-bottom: 0;
   padding: 12px 16px 16px;
   border: 0;
-  border-bottom: 1px solid rgba(144, 164, 208, 0.1);
+  border-bottom: 1px solid var(--border-default);
   border-radius: 0;
   background: transparent;
 }
@@ -111,10 +88,8 @@
   justify-content: space-between;
   margin: -2px -2px 10px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .inspector-position-grid,
@@ -136,10 +111,8 @@
 
 .inspector-field span {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .inspector-field-full {
@@ -157,8 +130,8 @@
   min-height: 32px;
   padding: 0 9px;
   border-radius: 8px;
-  border: 1px solid rgba(144, 164, 208, 0.14);
-  background: rgba(23, 27, 38, 0.74);
+  border: 1px solid var(--border-default);
+  background: var(--surface-raised);
   color: var(--text-primary);
   font-size: 12px;
 }
@@ -166,8 +139,8 @@
 .inspector-input:focus,
 .inspector-select:focus {
   outline: none;
-  border-color: rgba(108, 158, 255, 0.42);
-  box-shadow: 0 0 0 4px rgba(108, 158, 255, 0.12);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .inspector-input::placeholder {
@@ -183,12 +156,11 @@
 .inspector-scale-btn {
   min-height: 32px;
   border-radius: 8px;
-  border: 1px solid rgba(144, 164, 208, 0.16);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-default);
+  background: var(--fill-2);
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .inspector-note {
@@ -220,13 +192,13 @@
 
 .inspector-range {
   width: 100%;
-  accent-color: #6c9eff;
+  accent-color: var(--accent);
 }
 
 .inspector-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: rgba(23, 27, 38, 0.9);
+  background: var(--surface-raised);
 }
 
 .inspector-range::-webkit-slider-thumb {
@@ -239,15 +211,29 @@
   height: 32px;
   padding: 3px;
   border-radius: 8px;
-  border: 1px solid rgba(144, 164, 208, 0.14);
-  background: rgba(12, 17, 29, 0.84);
+  border: 1px solid var(--border-default);
+  background: var(--surface);
   cursor: pointer;
 }
 
-@media (max-width: 1100px) {
-  .studio-inspector {
-    width: 100%;
-    min-width: 0;
-  }
+/* ---- Layer properties panel (redesign) ---- */
+
+.studio-inspector {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--border-default);
+  border-radius: 0;
+  background: var(--surface);
 }
 
+.inspector-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}

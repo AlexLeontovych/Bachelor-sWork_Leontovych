@@ -4,9 +4,7 @@
   grid-template-rows: auto 1fr;
   overflow: hidden;
   background:
-    radial-gradient(circle at 18% 18%, rgba(120, 151, 255, 0.18), transparent 28%),
-    radial-gradient(circle at 82% 82%, rgba(167, 139, 250, 0.14), transparent 30%),
-    #05070d;
+    var(--bg);
   color: var(--text-primary);
 }
 
@@ -27,18 +25,17 @@
   gap: 8px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(144, 164, 208, 0.18);
-  background: rgba(8, 13, 24, 0.72);
+  border: 1px solid var(--border-default);
+  background: var(--surface);
   color: var(--text-primary);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
-  backdrop-filter: blur(18px);
 }
 
 .project-preview-back:hover {
-  border-color: rgba(120, 151, 255, 0.35);
-  background: rgba(17, 25, 42, 0.86);
+  border-color: var(--accent-border);
+  background: var(--surface-raised);
 }
 
 .project-preview-title {
@@ -51,10 +48,8 @@
 
 .project-preview-title span {
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .project-preview-title strong {
@@ -63,7 +58,7 @@
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 18px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -118,30 +113,15 @@
   border-radius: 13.8% / 6.8%;
 }
 
+/* Сцена — це ізольований iframe; шари рендеряться всередині нього. */
 .project-preview-stage {
   position: absolute;
   left: 50%;
   top: 50%;
   overflow: hidden;
+  border: 0;
+  background: transparent;
   transform-origin: center center;
-}
-
-.project-preview-layer {
-  position: absolute;
-}
-
-.project-preview-stage .preview-image {
-  position: relative;
-  display: block;
-  object-fit: contain;
-  user-select: none;
-}
-
-.project-preview-stage .preview-text {
-  position: relative;
-  display: block;
-  white-space: pre-wrap;
-  word-wrap: break-word;
 }
 
 .project-preview-controls {
@@ -155,18 +135,17 @@
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  border: 1px solid rgba(127, 150, 205, 0.22);
-  border-radius: 24px;
-  background: rgba(7, 12, 24, 0.88);
-  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
   transform: translateX(-50%);
-  backdrop-filter: blur(20px);
 }
 
 .project-preview-control-button,
 .project-preview-speed-button {
-  border: 1px solid rgba(127, 150, 205, 0.24);
-  background: rgba(15, 24, 45, 0.86);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
   color: var(--text-primary);
   cursor: pointer;
 }
@@ -184,13 +163,13 @@
 .project-preview-loop-button.active,
 .project-preview-speed-button:hover,
 .project-preview-speed-button.active {
-  border-color: rgba(120, 151, 255, 0.48);
-  background: rgba(37, 55, 101, 0.92);
+  border-color: var(--accent-border);
+  background: var(--border-strong);
 }
 
 .project-preview-loop-button.active {
-  color: #b7c7ff;
-  box-shadow: 0 0 0 1px rgba(120, 151, 255, 0.18), 0 0 22px rgba(120, 151, 255, 0.16);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 1px var(--focus-ring);
 }
 
 .project-preview-control-button:disabled,
@@ -211,16 +190,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: rgba(218, 227, 255, 0.88);
+  color: var(--accent-text);
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 700;
 }
 
 .project-preview-timeline-control input {
   width: 100%;
-  accent-color: #7897ff;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -236,7 +214,7 @@
   padding: 0 10px;
   border-radius: 999px;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .project-preview-error {
@@ -249,14 +227,13 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(248, 113, 113, 0.28);
-  background: rgba(69, 10, 10, 0.88);
-  color: #fecaca;
+  border-radius: 8px;
+  border: 1px solid var(--danger-border);
+  background: var(--surface-raised);
+  color: var(--danger-text);
   font-size: 12px;
   font-weight: 700;
   transform: translateX(-50%);
-  backdrop-filter: blur(16px);
 }
 
 @media (max-width: 760px) {

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import Editor from '@monaco-editor/react'
+import { useTheme } from '../../../lib/theme'
 import { Play, Sparkles, X } from 'lucide-react'
 import './JSEditor.css'
 
 const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspaceTab = 'logic' }) => {
+  const editorTheme = useTheme() === 'dark' ? 'vs-dark' : 'light'
   const [activeWorkspaceTab, setActiveWorkspaceTab] = useState(initialWorkspaceTab)
   const motionStats = useMemo(() => {
     const keyframeMatches = code.match(/\b(fromTo|to|from|set|stagger)\b/g) || []
@@ -14,8 +16,7 @@ const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspa
     return {
       keyframes: keyframeMatches.length,
       triggers: triggerMatches.length,
-      duration: durationTotal > 0 ? `${durationTotal.toFixed(1)} s` : 'n/a',
-      fpsTarget: 60
+      duration: durationTotal > 0 ? `${durationTotal.toFixed(1)} s` : 'n/a'
     }
   }, [code])
 
@@ -39,11 +40,11 @@ const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspa
           <div className="editor-modal-header-copy">
             <span className="editor-modal-eyebrow">
               <Sparkles size={14} />
-              Motion workspace
+              Code
             </span>
-            <h2 className="editor-modal-title">Animation & behavior rules</h2>
+            <h2 className="editor-modal-title">Animation code</h2>
             <p className="editor-modal-description">
-              Author motion logic, timing, and interaction rules that power the creative's behavior.
+              GSAP code that runs when the creative plays.
             </p>
           </div>
           <button type="button" className="editor-modal-close" onClick={onClose}>
@@ -56,13 +57,7 @@ const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspa
             <div className="motion-editor-main">
               <div className="motion-editor-window">
                 <div className="motion-editor-window-bar">
-                  <div className="motion-editor-window-dots">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-
-                  <span className="motion-editor-window-file">motion.scene.rules</span>
+                  <span className="motion-editor-window-file">animation.js</span>
 
                   <div className="motion-editor-window-tabs">
                     <button
@@ -89,7 +84,7 @@ const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspa
                       language="javascript"
                       value={code}
                       onChange={(value) => onCodeChange(value || '')}
-                      theme="vs-dark"
+                      theme={editorTheme}
                       options={{
                         minimap: { enabled: false },
                         fontSize: 13,
@@ -254,10 +249,6 @@ const JSEditor = ({ code, images, onCodeChange, onApply, onClose, initialWorkspa
                 <div className="motion-editor-stat-card">
                   <span>Duration</span>
                   <strong>{motionStats.duration}</strong>
-                </div>
-                <div className="motion-editor-stat-card">
-                  <span>FPS target</span>
-                  <strong>{motionStats.fpsTarget}</strong>
                 </div>
               </div>
 

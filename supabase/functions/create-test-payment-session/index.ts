@@ -22,16 +22,11 @@ const WORKSPACE_PLAN_CONFIG = {
   }
 } as const
 
+// Test payments activate a paid workspace without money, so they are off unless
+// the ENABLE_TEST_PAYMENTS secret is explicitly set to "true" (audit finding C-2).
 const isTestPaymentsEnabled = () => {
   try {
-    const explicitFlag = Deno.env.get('ENABLE_TEST_PAYMENTS')
-    const appEnvironment = Deno.env.get('APP_ENV') || Deno.env.get('ENVIRONMENT') || 'development'
-
-    if (explicitFlag) {
-      return explicitFlag === 'true'
-    }
-
-    return appEnvironment !== 'production'
+    return Deno.env.get('ENABLE_TEST_PAYMENTS') === 'true'
   } catch (error) {
     return false
   }

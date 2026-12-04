@@ -1,5 +1,3 @@
-import { useId } from 'react'
-
 type LogoSize = 'sm' | 'md' | 'lg'
 
 interface LogoProps {
@@ -9,60 +7,52 @@ interface LogoProps {
   subtitle?: string
   onClick?: () => void
   ariaLabel?: string
+  /** White mark for placing the logo on an accent-coloured background. */
+  inverted?: boolean
 }
 
 const Logo = ({
   size = 'md',
   withText = true,
-  title = 'Web Creative Studio',
-  subtitle = 'Creative Control Room',
+  title = 'Creative Workflow Studio',
+  subtitle,
   onClick,
-  ariaLabel = 'Open projects'
+  ariaLabel = 'Open projects',
+  inverted = false
 }: LogoProps) => {
-  const gradientId = useId()
   const content = (
     <>
-      <div className="ui-logo__mark">
-        <div className="ui-logo__blur" />
-        <div className="ui-logo__frame">
-          <svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true">
-            <defs>
-              <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0%" stopColor="#b9cdff" />
-                <stop offset="60%" stopColor="#c7b0ff" />
-                <stop offset="100%" stopColor="#f4d7a1" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M4 18 L10 6 L14 14 L20 4"
-              stroke={`url(#${gradientId})`}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-            <circle cx="10" cy="6" r="1.6" fill="#b9cdff" />
-            <circle cx="20" cy="4" r="1.6" fill="#f4d7a1" />
-          </svg>
-        </div>
-      </div>
+      <span className="ui-logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="100%" height="100%">
+          <rect className="ui-logo__tile" x="2" y="2" width="20" height="20" rx="5" />
+          <path
+            className="ui-logo__line"
+            pathLength={1}
+            d="M7 15.5l3.2-6.5 2.6 4.2 4.2-3"
+            fill="none"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
 
       {withText && (
-        <div className="ui-logo__copy">
-          <span className="ui-logo__title">
-            {title}
-          </span>
-          <span className="ui-logo__subtitle">{subtitle}</span>
-        </div>
+        <span className="ui-logo__copy">
+          <span className="ui-logo__title">{title}</span>
+          {subtitle && <span className="ui-logo__subtitle">{subtitle}</span>}
+        </span>
       )}
     </>
   )
+
+  const className = `ui-logo ui-logo--${size}${inverted ? ' ui-logo--inverted' : ''}`
 
   if (onClick) {
     return (
       <button
         type="button"
-        className={`ui-logo ui-logo--${size} ui-logo--button`}
+        className={`${className} ui-logo--button`}
         onClick={onClick}
         aria-label={ariaLabel}
       >
@@ -71,11 +61,7 @@ const Logo = ({
     )
   }
 
-  return (
-    <div className={`ui-logo ui-logo--${size}`}>
-      {content}
-    </div>
-  )
+  return <div className={className}>{content}</div>
 }
 
 export default Logo
